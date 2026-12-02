@@ -150,3 +150,16 @@ Files in `home/config/` are a backup of settings made once in each app's GUI.
 On a fresh system they are copied in place once (only if missing), then the app owns them.
 Hyprland, kitty, fastfetch and Noctalia's palette are linked read-only instead: they are edited in the repo.
 Noctalia is the exception that flows back: `rebuild` first copies its GUI settings into the repo.
+
+## Acknowledgements
+
+Built on the work of these projects:
+
+- [NixOS / nixpkgs](https://github.com/NixOS/nixpkgs) and [Home Manager](https://github.com/nix-community/home-manager)
+- [Hyprland](https://github.com/hyprwm/Hyprland): compositor
+- [Noctalia](https://github.com/noctalia-dev/noctalia) and [luciole](https://github.com/noctalia-dev/luciole): desktop shell, theming, file picker
+- [nixos-hardware](https://github.com/NixOS/nixos-hardware): hardware profiles
+- [lanzaboote](https://github.com/nix-community/lanzaboote): Secure Boot
+- [disko](https://github.com/nix-community/disko): declarative disk layout
+- [zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake): Zen Browser package
+- [DanielTallon/nix-packages](https://github.com/DanielTallon/nix-packages): `nixos-chase-glitch` boot splash
