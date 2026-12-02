@@ -53,8 +53,10 @@ Also: hibernation, rootless podman, libvirt, DevOps/security tooling.
 or [disko](https://github.com/nix-community/disko). `hosts/arasaka/disko.nix` is my layout: EFI, encrypted swap, encrypted XFS root.
 
 **2. Add your machine**: one folder in `hosts/` per machine, the folder name is the hostname.
+`nix develop` opens a shell with everything needed here and later: git, gh, nh, disko, sbctl, linters.
 
 ```sh
+nix --extra-experimental-features "nix-command flakes" develop github:thejondaw/nixos-ice-dots
 git clone https://github.com/thejondaw/nixos-ice-dots && cd nixos-ice-dots
 cp -r hosts/arasaka hosts/<hostname>
 cp /etc/nixos/hardware-configuration.nix hosts/<hostname>/
@@ -92,7 +94,7 @@ Switched in `hosts/<hostname>/host.nix`:
 ### Secure Boot and TPM
 
 ```sh
-sudo nix run nixpkgs#sbctl -- create-keys    # or restore your backup to /var/lib/sbctl
+sudo sbctl create-keys                       # or restore your backup to /var/lib/sbctl
 # set secureBoot = true, rebuild; BIOS: Secure Boot → Reset to Setup Mode
 sudo sbctl verify                            # every boot file signed
 sudo sbctl enroll-keys --microsoft           # reboot, turn Secure Boot on in BIOS
@@ -103,6 +105,14 @@ With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the pa
 
 ```sh
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/<luks partition>
+```
+
+### Working on the repo
+
+```sh
+nix develop                              # git, linters, gitleaks
+git config core.hooksPath .githooks      # once: format, lint and secret checks before every commit
+nix flake check                          # everything: linters and a full build of every host
 ```
 
 ## Layout

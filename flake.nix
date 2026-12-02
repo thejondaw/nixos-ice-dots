@@ -108,6 +108,22 @@
 
       formatter.${system} = pkgs.nixfmt-tree;
 
+      # tools to install the system and work on this repo: `nix develop`
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          git
+          gh
+          nh
+          disko
+          sbctl
+          nixfmt
+          deadnix
+          statix
+          gitleaks
+        ];
+        NIX_CONFIG = "extra-experimental-features = nix-command flakes";
+      };
+
       checks.${system} = {
         format = lint "format" "${pkgs.nixfmt}/bin/nixfmt --check $(find . -name '*.nix')";
         deadnix = lint "deadnix" "${pkgs.deadnix}/bin/deadnix --fail --exclude ${generated} -- .";
