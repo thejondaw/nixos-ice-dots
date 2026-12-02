@@ -6,6 +6,9 @@
     email = "142529123+thejondaw@users.noreply.github.com";
   };
   repo = "Documents/projects/nixos-ice-dots"; # path of this repo inside the home dir (rebuild, nh)
+  timeZone = "America/Chicago"; # timedatectl list-timezones
+  locale = "en_US.UTF-8"; # system language
+  extraLocales = [ "ru_RU.UTF-8/UTF-8" ]; # other languages available to apps
   # keyboard layouts, xkb codes (us, ru, es, latam, de, fr...); Alt+Shift switches between them
   keyboard = [
     "us"

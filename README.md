@@ -64,7 +64,8 @@ cp /etc/nixos/hardware-configuration.nix hosts/<hostname>/
 
 **3. Edit `hosts/<hostname>/`**:
 
-- `host.nix`: user name, git identity, path of this repo inside your home dir, features below;
+- `host.nix`: user name, git identity, path of this repo inside your home dir, time zone and locales, features below;
+  commits are signed with `~/.ssh/id_ed25519.pub`: create it (`ssh-keygen -t ed25519`) or `git commit` fails;
 - `default.nix`: your [nixos-hardware](https://github.com/NixOS/nixos-hardware) model instead of the T14,
   `system.stateVersion` from `/etc/nixos/configuration.nix`, remove `./disko.nix` (and the file) if not using disko;
 - `usbguard.nix`: your devices (`lsusb`), or turn `usbguard` off.
@@ -102,7 +103,8 @@ sudo sbctl enroll-keys --microsoft           # reboot, turn Secure Boot on in BI
 ```
 
 Back up `/var/lib/sbctl` somewhere safe and encrypted: a reinstall needs the same keys.
-With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the password stays as a fallback):
+With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the password stays as a fallback).
+Run it for every LUKS partition (root and swap), or the other one still asks for the password:
 
 ```sh
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/<luks partition>

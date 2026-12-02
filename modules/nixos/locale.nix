@@ -1,8 +1,10 @@
+{ host, ... }:
+
 {
-  time.timeZone = "America/Chicago";
+  time.timeZone = host.timeZone;
 
   i18n = {
-    defaultLocale = "en_US.UTF-8";
-    extraLocales = [ "ru_RU.UTF-8/UTF-8" ];
+    defaultLocale = host.locale;
+    inherit (host) extraLocales;
   };
 }

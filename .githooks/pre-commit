@@ -8,5 +8,7 @@ mapfile -t nix < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix')
 [ ${#nix[@]} -eq 0 ] && exit 0
 
 nixfmt --check "${nix[@]}" || { echo "run: nix fmt"; exit 1; }
-deadnix --fail --exclude hosts/arasaka/hardware-configuration.nix "${nix[@]}"
+# generated hardware configs keep unused args
+mapfile -t own < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix' ':!hosts/*/hardware-configuration.nix')
+[ ${#own[@]} -eq 0 ] || deadnix --fail "${own[@]}"
 statix check .

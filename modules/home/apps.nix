@@ -78,7 +78,6 @@ in
         "x-scheme-handler/https"
         "x-scheme-handler/mailto"
         "text/html"
-        "application/pdf"
       ]
       // apps "dev.noctalia.luciole.desktop" [
         "inode/directory"
@@ -114,17 +113,39 @@ in
         "image/heic"
       ]
       // apps "onlyoffice-desktopeditors.desktop" [
+        "application/pdf"
+        # Microsoft Office: documents, templates, macro files, slideshows
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
         "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        "application/vnd.openxmlformats-officedocument.presentationml.slideshow"
+        "application/vnd.openxmlformats-officedocument.presentationml.template"
         "application/msword"
+        "application/msword-template"
+        "application/vnd.ms-word.document.macroEnabled.12"
         "application/vnd.ms-excel"
+        "application/vnd.ms-excel.sheet.macroEnabled.12"
+        "application/vnd.ms-excel.sheet.binary.macroEnabled.12"
         "application/vnd.ms-powerpoint"
+        "application/vnd.ms-powerpoint.presentation.macroEnabled.12"
+        "application/vnd.ms-powerpoint.slideshow.macroEnabled.12"
+        # LibreOffice / OpenDocument
         "application/vnd.oasis.opendocument.text"
+        "application/vnd.oasis.opendocument.text-template"
         "application/vnd.oasis.opendocument.spreadsheet"
+        "application/vnd.oasis.opendocument.spreadsheet-template"
         "application/vnd.oasis.opendocument.presentation"
+        "application/vnd.oasis.opendocument.presentation-template"
+        "application/vnd.oasis.opendocument.graphics"
+        # Apple iWork
+        "application/vnd.apple.pages"
+        "application/vnd.apple.numbers"
+        "application/vnd.apple.keynote"
         "application/rtf"
         "text/csv"
+        "text/tab-separated-values"
       ]
       // apps "org.kde.haruna.desktop" [
         "video/mp4"

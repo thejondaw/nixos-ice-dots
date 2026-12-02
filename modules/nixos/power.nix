@@ -50,7 +50,6 @@ lib.mkMerge [
     systemd.services.thinkpad-battery-thresholds = {
       description = "Set ThinkPad battery charge thresholds";
       wantedBy = [ "multi-user.target" ];
-      after = [ "multi-user.target" ];
       unitConfig.ConditionPathExists = "/sys/class/power_supply/BAT0/charge_control_end_threshold";
       serviceConfig.Type = "oneshot";
       script = ''
