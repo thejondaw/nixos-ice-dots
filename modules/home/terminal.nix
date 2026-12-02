@@ -159,6 +159,8 @@ in
       window_padding_width = 25;
       confirm_os_window_close = 0;
       tab_bar_style = "custom"; # tab_bar.py
+      active_tab_font_style = "bold";
+      inactive_tab_font_style = "bold";
     };
     # New Tab/Window opens in the directory of the current one
     keybindings = {

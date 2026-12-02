@@ -1,5 +1,6 @@
 # slanted tabs that split the bar width equally, title centered;
-# active filled with the accent, inactive in two alternating shades, a gap between;
+# active filled with the accent; inactive in the theme's tab background, every other one darker,
+# with accent-colored text; a gap between;
 # the row's outer edges (first tab's left, last tab's right) are straight
 from kitty.fast_data_types import Screen
 from kitty.rgb import alpha_blend
@@ -28,8 +29,11 @@ def draw_tab(
     if tab.is_active:
         bg = rgb(draw_data.active_bg)
     else:
-        shade = 0.10 if index % 2 else 0.20
-        bg = rgb(alpha_blend(draw_data.inactive_fg, draw_data.default_bg, shade))
+        fg = rgb(draw_data.active_bg)
+        # the title template's {fmt.fg.tab} takes the theme's inactive text color: make it the accent too
+        draw_data = draw_data._replace(inactive_fg=draw_data.active_bg)
+        shade = 1.0 if index % 2 else 0.5
+        bg = rgb(alpha_blend(draw_data.inactive_bg, draw_data.default_bg, shade))
     start = screen.cursor.x
     body = max(1, max_tab_length - 2)
     if is_last:  # stretch to the window edge, equal slots leave a remainder there
