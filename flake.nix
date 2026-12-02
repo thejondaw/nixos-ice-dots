@@ -138,6 +138,11 @@
             hibernate = false;
             battery = null;
             audit = false;
+            gpu = {
+              intel = false;
+              amd = false;
+              nvidia = false;
+            };
           }).config.system.build.toplevel;
       }
       # every host must build

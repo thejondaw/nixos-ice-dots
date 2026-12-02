@@ -10,6 +10,7 @@
     ./tuning.nix
     ./power.nix
     ./hardware.nix
+    ./gpu.nix
     ./audio.nix
     ./desktop.nix
     ./fonts.nix

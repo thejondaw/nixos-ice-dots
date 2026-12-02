@@ -22,4 +22,10 @@
     stop = 80;
   };
   audit = true; # auditd rules with desktop alerts
+  # graphics drivers: turn on what the machine has, both for a laptop with two GPUs
+  gpu = {
+    intel = true;
+    amd = false;
+    nvidia = false;
+  };
 }

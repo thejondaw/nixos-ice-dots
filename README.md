@@ -90,6 +90,7 @@ Switched in `hosts/<hostname>/host.nix`:
 | `hibernate`   | Suspend, then hibernate after 2 h on lid close    | Swap partition at least the size of RAM             |
 | `battery`     | ThinkPad charge thresholds, `null` = off          | ThinkPad only                                       |
 | `audit`       | auditd rules with desktop alerts                  | Nothing                                             |
+| `gpu`         | Graphics drivers: `intel`, `amd`, `nvidia`        | NVIDIA: RTX 20xx or newer, see `gpu.nix`            |
 
 ### Secure Boot and TPM
 
@@ -105,6 +106,15 @@ With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the pa
 
 ```sh
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/<luks partition>
+```
+
+### Rolling back
+
+Every rebuild is a new generation, the old ones stay. If something breaks, pick an older one in the boot menu,
+or go back to the previous one from a running system:
+
+```sh
+sudo nixos-rebuild switch --rollback
 ```
 
 ### Working on the repo

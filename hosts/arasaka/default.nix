@@ -7,7 +7,7 @@
     ./disko.nix
     ./usbguard.nix
 
-    inputs.nixos-hardware.nixosModules.common-cpu-intel
+    inputs.nixos-hardware.nixosModules.common-cpu-intel-cpu-only # graphics: `gpu` in host.nix
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14
   ];
 

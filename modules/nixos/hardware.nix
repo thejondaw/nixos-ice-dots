@@ -1,4 +1,4 @@
-# devices: bluetooth, firmware, video decoding, monitor i2c, fingerprint reader
+# devices: bluetooth, firmware, monitor i2c, fingerprint reader
 {
   host,
   lib,
@@ -13,9 +13,6 @@
   };
 
   services.fwupd.enable = true;
-
-  # intel media driver for video decoding
-  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
   # ddcutil: external monitor brightness
   hardware.i2c.enable = true;
