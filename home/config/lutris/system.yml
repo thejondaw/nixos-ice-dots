@@ -1,0 +1,5 @@
+system:
+  env:
+    LC_ALL: ru_RU.UTF-8
+  game_path: $HOME/Games/Lutris
+  locale: en_US.utf8

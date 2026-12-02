@@ -1,0 +1,424 @@
+[accessibility]
+ui_scale = 1.0
+font_scale = 1.0
+
+[bar]
+order = [
+    "default",
+    "Bottom",
+]
+
+[bar.default]
+center = [
+    "clock",
+    "text_2",
+    "Clock_2",
+    "text_2",
+    "Clock_3",
+]
+concave_edge_corners = true
+end = [
+    "battery",
+    "network",
+    "volume",
+    "input_volume",
+    "spacer_1",
+    "keyboard_layout",
+]
+margin_edge = 8
+margin_ends = 8
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+scale = 1.25
+start = [
+    "notifications",
+    "spacer_1",
+    "temp",
+    "sysmon_2",
+    "sysmon_3",
+    "sysmon",
+]
+thickness = 35
+background_opacity = 0.75
+border_width = 2.0
+padding = 15
+radius = 0
+capsule_group = []
+border = "secondary_container"
+
+[bar.Bottom]
+background_opacity = 0.75
+border_width = 2.0
+center = [
+    "workspaces",
+]
+enabled = true
+end = [
+    "tray",
+]
+margin_edge = 8
+margin_ends = 8
+padding = 15
+position = "bottom"
+radius = 0
+radius_bottom_left = 0
+radius_top_left = 0
+radius_top_right = 0
+scale = 1.25
+start = [
+    "taskbar",
+]
+thickness = 35
+border = "error_container"
+
+[shell]
+clipboard_image_action_command = "satty --filename - --output-filename \"$HOME/Pictures/satty-%Y-%m-%d_%H-%M-%S.png\""
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+external_ip_enabled = true
+font_family = "Exo 2"
+lang = "en"
+telemetry_enabled = false
+circular_avatar = false
+corner_radius_scale = 0.0
+app_icon_color = "hover"
+
+[shell.greeter_sync]
+auto_sync = false
+
+[shell.panel]
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
+transparency_mode = "glass"
+
+[shell.screenshot]
+copy_to_clipboard = true
+pipe_command = "satty --filename - --output-filename \"$HOME/Pictures/satty-%Y-%m-%d_%H-%M-%S.png\""
+pipe_to_command = true
+save_to_file = false
+show_cursor = true
+
+[[shell.session.actions]]
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
+
+[shell.keyboard_layout.custom_labels]
+"English (US)" = "US"
+Russian = "RU"
+
+[shell.launcher]
+app_grid = true
+default_view = "all"
+sort_by_usage = false
+track_usage = false
+
+[shell.window_switcher]
+current_workspace_only = true
+
+[system.monitor]
+gpu_poll_seconds = 2
+
+[theme]
+mode = "dark"
+source = "custom"
+wallpaper_scheme = "m3-content"
+builtin = "Ayu"
+community_palette = "Noctalia Classic"
+custom_palette = "2077"
+shell_mode = "dark"
+
+[theme.templates]
+builtin_ids = [
+    "btop",
+    "gtk3",
+    "gtk4",
+    "hyprland",
+    "kcolorscheme",
+    "luciole",
+    "qt",
+]
+community_ids = [
+    "claude-code",
+    "zen-browser",
+    "discord",
+    "obsidian",
+    "zed",
+    "steam",
+]
+
+[widget.clock]
+color = "secondary"
+format = "{:%I:%M %p}"
+capsule = false
+timezone = "America/Chicago"
+tooltip_format = ""
+font_weight = 700
+interactive = false
+
+[widget.launcher]
+color = "secondary"
+
+[widget.media]
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+[widget.network]
+color = "hover"
+icon_color = "primary"
+
+[widget.notifications]
+color = "tertiary"
+scale = 1.0
+capsule = false
+font_weight = 700
+
+[widget.session]
+color = "error"
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.temp]
+show_value = true
+color = "hover"
+icon_color = "primary"
+
+[widget.sysmon_2]
+glyph = "gpu-usage"
+show_value = true
+stat = "cpu_usage"
+type = "sysmon"
+color = "hover"
+icon_color = "primary"
+
+[widget.sysmon_3]
+glyph = "cpu-2"
+stat = "ram_used"
+type = "sysmon"
+color = "hover"
+icon_color = "primary"
+
+[widget.tray]
+capsule = false
+capsule_fill = "on_secondary"
+
+[widget.volume]
+color = "hover"
+icon_color = "primary"
+
+[widget.workspaces]
+active_pill_size = 2.0
+capsule = true
+capsule_fill = "on_primary"
+inactive_pill_size = 2.0
+pill_scale = 0.8
+show_labels = true
+labels_only_when_occupied = true
+font_scale = 1.0
+capsule_opacity = 0.0
+capsule_padding = 4
+capsule_radius = 0
+font_weight = 700
+
+[widget.battery]
+color = "hover"
+font_scale = 0.8
+icon_color = "primary"
+scale = 1.3
+
+[widget.bluetooth]
+icon_color = "tertiary"
+scale = 1.0
+show_label = true
+
+[widget.control-center]
+scale = 1.5
+
+[widget.input_volume]
+color = "hover"
+icon_color = "primary"
+
+[widget.keyboard_layout]
+color = "tertiary"
+scale = 1.0
+font_weight = 700
+
+[widget.sysmon]
+color = "hover"
+icon_color = "primary"
+stat = "disk_used"
+
+[widget.active_window]
+display = "icon_only"
+
+[widget.taskbar]
+active_indicator_color = "hover"
+only_active_workspace = true
+show_active_indicator = false
+
+[widget.Clock_2]
+capsule = false
+color = "secondary"
+font_weight = 700
+format = "{:%a  ∙  %b}"
+timezone = "America/Chicago"
+type = "clock"
+
+[widget.Clock_3]
+capsule = false
+color = "secondary"
+font_weight = 700
+format = "{:%m.%d.%y}"
+interactive = false
+timezone = "America/Chicago"
+type = "clock"
+
+[widget.text_2]
+capsule = false
+color = "error_container"
+font_weight = 700
+interactive = false
+text = " | "
+type = "text"
+
+[calendar]
+enabled = true
+
+[control_center.calendar]
+show_events_card = false
+show_events_location = true
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+[desktop_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[dock]
+active_monitor_only = true
+border_width = 2.0
+cross_axis_padding = 6
+enabled = false
+icon_size = 40
+main_axis_padding = 6
+margin_edge = 10
+pinned = [
+    "zen-beta",
+    "org.telegram.desktop",
+    "vesktop",
+    "dev.zed.Zed",
+    "kitty",
+    "org.keepassxc.KeePassXC",
+    "obsidian",
+    "mullvad-vpn",
+    "org.qbittorrent.qBittorrent",
+    "org.gnome.Calculator",
+    "org.cryptomator.Cryptomator",
+    "dev.noctalia.luciole",
+    "net.lutris.Lutris",
+]
+position = "right"
+radius = 0
+reserve_space = false
+show_running = false
+smart_auto_hide = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+]
+
+[lockscreen_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 768.0
+cy = 741.6
+output = "eDP-1"
+placement_height = 960.0
+placement_width = 1536.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
+[weather]
+unit = "imperial"
+
+[audio]
+enable_overdrive = true
+
+[battery]
+warning_threshold = 20
+
+[battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
+warning_threshold = 20
+
+[battery.device."/org/freedesktop/UPower/devices/mouse_hidpp_battery_0"]
+warning_threshold = 20
+
+[plugins]
+enabled = []
+
+[notification]
+position = "top_center"

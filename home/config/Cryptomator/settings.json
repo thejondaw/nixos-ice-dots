@@ -1,0 +1,18 @@
+{
+  "directories": [],
+  "autoCloseVaults": false,
+  "debugMode": false,
+  "theme": "LIGHT",
+  "keychainProvider": "org.cryptomator.linux.keychain.GnomeKeyringKeychainAccess",
+  "numTrayNotifications": 3,
+  "port": 42427,
+  "showTrayIcon": true,
+  "compactMode": false,
+  "startHidden": false,
+  "uiOrientation": "LEFT_TO_RIGHT",
+  "useKeychain": true,
+  "checkForUpdatesEnabled": false,
+  "useQuickAccess": true,
+  "quickAccessService": "org.cryptomator.linux.quickaccess.NautilusBookmarks",
+  "trustedHosts": []
+}

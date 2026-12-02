@@ -1,0 +1,24 @@
+{
+  imports = [
+    ./nix.nix
+    ./boot.nix
+    ./locale.nix
+    ./users.nix
+    ./prompt.nix
+    ./networking.nix
+    ./dns.nix
+    ./tuning.nix
+    ./power.nix
+    ./hardware.nix
+    ./audio.nix
+    ./desktop.nix
+    ./fonts.nix
+    ./apps.nix
+    ./security.nix
+    ./sandbox.nix
+    ./zen.nix
+    ./antivirus.nix
+    ./audit.nix
+    ./dev.nix
+  ];
+}

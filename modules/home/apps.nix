@@ -1,0 +1,141 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  # App Configs: The intended file from the repo, copied once (only if missing)
+  seed = src: dst: ''
+    if [ ! -e "${dst}" ]; then
+      run mkdir -p "$(dirname "${dst}")"
+      run install -m 600 ${src} "${dst}"
+    fi
+  '';
+  cfg = config.xdg.configHome;
+  data = config.xdg.dataHome;
+
+  # $HOME in the repo file becomes the real home dir
+  lutrisSystem = pkgs.writeText "system.yml" (
+    builtins.replaceStrings [ "$HOME" ] [ config.home.homeDirectory ] (
+      builtins.readFile ../../home/config/lutris/system.yml
+    )
+  );
+in
+{
+  home.activation.seedAppSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (
+    seed ../../home/config/kdeglobals "${cfg}/kdeglobals"
+    + seed ../../home/config/luciole/settings.toml "${cfg}/luciole/settings.toml"
+    + seed ../../home/config/vesktop/settings/settings.json "${cfg}/vesktop/settings/settings.json"
+    + seed ../../home/config/keepassxc/keepassxc.ini "${cfg}/keepassxc/keepassxc.ini"
+    + seed ../../home/config/haruna/haruna.conf "${cfg}/haruna/haruna.conf"
+    + seed ../../home/config/qBittorrent/qBittorrent.conf "${cfg}/qBittorrent/qBittorrent.conf"
+    + seed ../../home/config/Cryptomator/settings.json "${cfg}/Cryptomator/settings.json"
+    + seed ../../home/config/onlyoffice/DesktopEditors.conf "${cfg}/onlyoffice/DesktopEditors.conf"
+    + seed ../../home/config/lutris/lutris.conf "${data}/lutris/lutris.conf"
+    + seed lutrisSystem "${data}/lutris/system.yml"
+  );
+
+  home.packages = with pkgs; [
+    gnome-text-editor
+    gnome-calculator
+    loupe
+    haruna
+    pavucontrol
+    nwg-look
+
+    # Personal
+    keepassxc
+    cryptomator
+    obsidian
+    mediawriter
+    onlyoffice-desktopeditors
+
+    # Gaming
+    lutris
+    protonup-qt
+  ];
+
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    music = null;
+    projects = null;
+    publicShare = null;
+    templates = null;
+    videos = null;
+  };
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications =
+      let
+        apps = app: types: lib.genAttrs types (_: app);
+      in
+      apps "zen-beta.desktop" [
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "x-scheme-handler/mailto"
+        "text/html"
+        "application/pdf"
+      ]
+      // apps "dev.noctalia.luciole.desktop" [
+        "inode/directory"
+        "application/zip"
+        "application/x-7z-compressed"
+        "application/x-rar"
+        "application/vnd.rar"
+        "application/x-tar"
+        "application/x-compressed-tar"
+        "application/x-bzip2-compressed-tar"
+        "application/x-xz-compressed-tar"
+        "application/x-zstd-compressed-tar"
+        "application/gzip"
+      ]
+      // apps "org.gnome.TextEditor.desktop" [
+        "text/plain"
+        "text/markdown"
+        "application/json"
+        "application/x-yaml"
+        "application/toml"
+        "application/x-shellscript"
+        "text/x-nix"
+      ]
+      // apps "org.gnome.Loupe.desktop" [
+        "image/png"
+        "image/jpeg"
+        "image/webp"
+        "image/gif"
+        "image/svg+xml"
+        "image/avif"
+        "image/bmp"
+        "image/tiff"
+        "image/heic"
+      ]
+      // apps "onlyoffice-desktopeditors.desktop" [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        "application/msword"
+        "application/vnd.ms-excel"
+        "application/vnd.ms-powerpoint"
+        "application/vnd.oasis.opendocument.text"
+        "application/vnd.oasis.opendocument.spreadsheet"
+        "application/vnd.oasis.opendocument.presentation"
+        "application/rtf"
+        "text/csv"
+      ]
+      // apps "org.kde.haruna.desktop" [
+        "video/mp4"
+        "video/x-matroska"
+        "video/webm"
+        "video/quicktime"
+        "video/x-msvideo"
+        "audio/mpeg"
+        "audio/flac"
+        "audio/ogg"
+        "audio/x-wav"
+      ];
+  };
+}

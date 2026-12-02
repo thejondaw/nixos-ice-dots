@@ -1,0 +1,37 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+always_show_tab_bar = false
+chooser_directories_first = true
+chooser_hidden_last = true
+chooser_show_hidden = false
+chooser_show_preview = false
+chooser_sort_by = "type"
+chooser_sort_descending = false
+chooser_view_mode = "list"
+corner_radius_scale = 0.0
+drop_action = "move"
+filename_truncation = "end"
+grid_icon_size = 192
+hidden_last = true
+list_icon_size = 32
+show_accessed_column = false
+show_created_column = false
+show_group_column = false
+show_hidden = true
+show_location_column = false
+show_modified_column = false
+show_network = false
+show_owner_column = false
+show_permanent_deletion = true
+show_permissions_column = false
+show_preview = false
+show_recent = false
+show_sidebar = true
+show_size_column = true
+show_type_column = false
+sidebar_width = 160
+single_click_location_edit = true
+thumbnail_policy = "all"
+view_mode = "list"

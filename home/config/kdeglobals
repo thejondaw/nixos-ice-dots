@@ -1,0 +1,8 @@
+[General]
+ColorScheme=Noctalia
+Name=noctalia
+TerminalApplication=kitty
+
+[RecentDocuments]
+MaxEntries=0
+UseRecent=false

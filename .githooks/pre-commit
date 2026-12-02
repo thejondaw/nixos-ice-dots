@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# fast checks on staged files; full checks: nix flake check
+set -euo pipefail
+
+gitleaks git --pre-commit --staged --redact --no-banner
+
+mapfile -t nix < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix')
+[ ${#nix[@]} -eq 0 ] && exit 0
+
+nixfmt --check "${nix[@]}" || { echo "run: nix fmt"; exit 1; }
+deadnix --fail --exclude hosts/arasaka/hardware-configuration.nix "${nix[@]}"
+statix check .
