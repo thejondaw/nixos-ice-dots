@@ -108,6 +108,11 @@ With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the pa
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/<luks partition>
 ```
 
+### Laptop with NVIDIA and a built-in GPU
+
+Turn on both GPUs in `gpu`, then set `gpu.prime` so NVIDIA stays off until an app asks for it (`nvidia-offload <app>`).
+Bus ids come from `lspci -D | grep -E "VGA|3D"`: `0000:01:00.0` becomes `"PCI:1:0:0"` (hex to decimal, e.g. `0a` = `10`).
+
 ### Rolling back
 
 Every rebuild is a new generation, the old ones stay. If something breaks, pick an older one in the boot menu,

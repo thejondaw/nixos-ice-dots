@@ -30,5 +30,29 @@ in
 
     # open kernel module: GeForce RTX 20xx (Turing) and newer; older cards need false
     (lib.mkIf gpu.nvidia { hardware.nvidia.open = lib.mkDefault true; })
+
+    # PRIME offload: the built-in GPU draws the desktop, NVIDIA powers off when idle
+    (lib.mkIf (gpu.prime != null) {
+      assertions = [
+        {
+          assertion = gpu.nvidia && (gpu.intel || gpu.amd);
+          message = "gpu.prime needs gpu.nvidia and gpu.intel or gpu.amd";
+        }
+      ];
+      hardware.nvidia = {
+        powerManagement = {
+          enable = true;
+          finegrained = true;
+        };
+        prime = {
+          offload = {
+            enable = true;
+            enableOffloadCmd = true;
+          };
+          nvidiaBusId = gpu.prime.nvidia;
+          ${if gpu.amd then "amdgpuBusId" else "intelBusId"} = gpu.prime.igpu;
+        };
+      };
+    })
   ];
 }

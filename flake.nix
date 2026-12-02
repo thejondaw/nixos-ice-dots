@@ -142,6 +142,7 @@
               intel = false;
               amd = false;
               nvidia = false;
+              prime = null;
             };
           }).config.system.build.toplevel;
       }

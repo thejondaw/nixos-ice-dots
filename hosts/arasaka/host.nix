@@ -27,5 +27,7 @@
     intel = true;
     amd = false;
     nvidia = false;
+    # laptop with two GPUs: NVIDIA sleeps until `nvidia-offload <app>`, bus ids from lspci (README)
+    prime = null; # { igpu = "PCI:0:2:0"; nvidia = "PCI:1:0:0"; }
   };
 }
