@@ -47,6 +47,13 @@ padding = 15
 radius = 0
 capsule_group = []
 border = "secondary_container"
+capsule = true
+capsule_fill = "on_primary"
+capsule_opacity = 0.0
+capsule_padding = 2.0
+capsule_radius = 0
+capsule_thickness = 0.7
+contact_shadow = true
 
 [bar.Bottom]
 background_opacity = 0.75
@@ -72,6 +79,13 @@ start = [
 ]
 thickness = 35
 border = "error_container"
+capsule = true
+capsule_fill = "on_primary"
+capsule_opacity = 0.0
+capsule_padding = 2.0
+capsule_radius = 0
+capsule_thickness = 0.7
+contact_shadow = true
 
 [shell]
 clipboard_image_action_command = "satty --filename - --output-filename \"$HOME/Pictures/satty-%Y-%m-%d_%H-%M-%S.png\""
@@ -316,6 +330,9 @@ interactive = false
 text = " | "
 type = "text"
 
+[widget.button]
+type = "michael-retunzew/hyprland-settings:button"
+
 [calendar]
 enabled = true
 
@@ -329,10 +346,11 @@ widget_order = [
     "desktop-widget-0000000000000004",
     "desktop-widget-0000000000000006",
     "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000007",
 ]
 
 [desktop_widgets.grid]
-cell_size = 24
+cell_size = 16
 major_interval = 4
 visible = true
 
@@ -367,7 +385,7 @@ stat2 = "net_tx"
 [desktop_widgets.widget.desktop-widget-0000000000000004]
 box_height = 240.0
 box_width = 496.0
-cx = 248.0
+cx = 264.0
 cy = 768.0
 output = "eDP-1"
 placement_height = 960.0
@@ -382,8 +400,8 @@ opacity = 0.9
 [desktop_widgets.widget.desktop-widget-0000000000000005]
 box_height = 224.0
 box_width = 496.0
-cx = 1280.0
-cy = 592.0
+cx = 264.0
+cy = 176.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
@@ -397,8 +415,8 @@ opacity = 0.9
 [desktop_widgets.widget.desktop-widget-0000000000000006]
 box_height = 192.0
 box_width = 496.0
-cx = 1280.0
-cy = 792.0
+cx = 264.0
+cy = 384.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
@@ -408,6 +426,22 @@ type = "sticker"
 [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
 background = false
 opacity = 0.9
+
+[desktop_widgets.widget.desktop-widget-0000000000000007]
+box_height = 0.0
+box_width = 0.0
+cx = 1330.0
+cy = 480.0
+output = "eDP-1"
+placement_height = 960.0
+placement_width = 1536.0
+rotation = 0.0
+type = "pmason314/rss-feeds:feeds"
+
+[desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+background = true
+background_color = "on_primary"
+background_radius = 0
 
 [dock]
 active_monitor_only = true
@@ -495,7 +529,17 @@ warning_threshold = 20
 warning_threshold = 20
 
 [plugins]
-enabled = []
+enabled = [
+    "pmason314/rss-feeds",
+]
 
 [notification]
 position = "top_center"
+
+[plugin_settings."pmason314/rss-feeds"]
+feed_1 = "https://feeds.npr.org/1014/rss.xml"
+feed_2 = "https://www.uscis.gov/news/rss-feed/23269"
+feed_3 = "https://news.google.com/rss/search?q=Schaumburg+OR+%22Hoffman+Estates%22+OR+Roselle+OR+%22Hanover+Park%22+police&hl=en-US&gl=US&ceid=US:en"
+title_1 = "NPR Politics"
+title_2 = "USCIS News"
+title_3 = "CPD"

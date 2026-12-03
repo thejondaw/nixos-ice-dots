@@ -55,7 +55,7 @@ in
       tb = "nc termbin.com 9999";
 
       # NixOS ReBuild/UpDate/CleanUp via nh; app GUI settings go into the repo first
-      rebuild = "sync-settings && nh os switch";
+      rebuild = "sync-settings && nh os switch && hyprctl reload"; # reload: hyprland can read the config before the new files are linked
       update = "sync-settings && nh os switch --update";
       cleanup = "nh clean all";
 
