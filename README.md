@@ -142,6 +142,7 @@ modules/home/      Home Manager: hyprland, noctalia, theme, terminal, zed, git, 
 pkgs/              own packages: hyprland cursor, google fonts (exo 2, rajdhani)
 home/config/       app configs, folders named as in ~/.config (lutris: ~/.local/share)
 home/wallpapers/   default wallpaper
+home/stickers/     animated HUD panels for Noctalia desktop stickers
 ```
 
 ## App configs
@@ -162,4 +163,5 @@ Built on the work of these projects:
 - [lanzaboote](https://github.com/nix-community/lanzaboote): Secure Boot
 - [disko](https://github.com/nix-community/disko): declarative disk layout
 - [zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake): Zen Browser package
+- [cdmorozov/kiroshi-shell](https://github.com/cdmorozov/kiroshi-shell): Arasaka logo in fastfetch, HUD panels for stickers
 - [DanielTallon/nix-packages](https://github.com/DanielTallon/nix-packages): `nixos-chase-glitch` boot splash

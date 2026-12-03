@@ -11,6 +11,7 @@ in
       noto-fonts-color-emoji
       nerd-fonts.jetbrains-mono
       nerd-fonts.meslo-lg
+      nerd-fonts.geist-mono
       googleFonts
       # metric-compatible stand-ins for microsoft fonts: arial/times/courier, calibri, cambria, georgia
       liberation_ttf
@@ -21,9 +22,9 @@ in
 
     fontconfig = {
       defaultFonts = {
-        sansSerif = [ "Exo 2" ];
-        serif = [ "Exo 2" ];
-        monospace = [ "JetBrainsMono Nerd Font Mono" ];
+        sansSerif = [ "Geist Mono Nerd Font" ];
+        serif = [ "Geist Mono Nerd Font" ];
+        monospace = [ "Geist Mono Nerd Font Mono" ];
         emoji = [ "Noto Color Emoji" ];
       };
       subpixel.rgba = "rgb";

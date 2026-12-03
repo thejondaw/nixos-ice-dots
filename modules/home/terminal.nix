@@ -148,7 +148,7 @@ in
   programs.kitty = {
     enable = true;
     font = {
-      name = "JetBrainsMono Nerd Font Mono";
+      name = "Geist Mono Nerd Font Mono";
       size = 14;
     };
     shellIntegration.mode = "no-rc no-cursor"; # Home-Manager sources it
@@ -188,4 +188,5 @@ in
   # Boxed table without a logo, colors from hypr colors.lua
   programs.fastfetch.enable = true;
   xdg.configFile."fastfetch/config.jsonc".source = ../../home/config/fastfetch/config.jsonc;
+  xdg.configFile."fastfetch/arasaka.ansi".source = ../../home/config/fastfetch/arasaka.ansi;
 }

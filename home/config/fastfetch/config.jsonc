@@ -1,184 +1,42 @@
-// table layout from fastfetch's example 25, colors from hypr colors.lua, no logo
+// Arasaka logo from cdmorozov/kiroshi-shell (MIT); colors from noctalia's 2077 palette
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "none"
+    "type": "file",
+    "source": "~/.config/fastfetch/arasaka.ansi",
+    "padding": { "top": 1, "left": 1, "right": 4 }
   },
   "display": {
-    "color": {
-      "keys": "38;2;36;111;210"
-    },
-    "separator": "",
-    "brightColor": false,
-    "constants": [
-      "──────────────────────────────────────────────────",
-      "\u001b[51D",
-      "\u001b[51C",
-      "\u001b[50C",
-      "══════════════════════════════════════════════════"
-    ]
+    "separator": "  ",
+    "key": { "width": 11 },
+    "color": { "keys": "38;2;0;200;215", "output": "38;2;255;96;88" }
   },
   "modules": [
-    {
-      "type": "version",
-      "key": "╔═══════════════╦═{$5}╗\u001b[43D",
-      "format": "{#1;38;2;1;204;255} {1} - {2} "
-    },
-    {
-      "type": "os",
-      "key": "║  {icon}  \u001b[s{sysname}\u001b[u\u001b[10C║{$3}║{$2}"
-    },
-    {
-      "type": "kernel",
-      "key": "║  {icon}  Kernel    ║{$3}║{$2}"
-    },
-    {
-      "type": "datetime",
-      "key": "║  {icon}  Fetched   ║{$3}║{$2}",
-      "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} {timezone-name}"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;68;183;190}┌──────────────┬{$1}┐{#keys}║\u001b[39D",
-      "format": "{#1;38;2;93;245;255} Hardware "
-    },
-    {
-      "type": "memory",
-      "key": "║{#38;2;68;183;190}│ {icon}  RAM       │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "cpu",
-      "key": "║{#38;2;68;183;190}│ {icon}  CPU       │{$4}│{#keys}║{$2}",
-      "format": "{name} @ {freq-max}"
-    },
-    {
-      "type": "gpu",
-      "key": "║{#38;2;68;183;190}│ {icon}  GPU       │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "disk",
-      "key": "║{#38;2;68;183;190}│ {icon}  Disk      │{$4}│{#keys}║{$2}",
-      "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}"
-    },
-    {
-      "type": "battery",
-      "key": "║{#38;2;68;183;190}│ {icon}  Battery   │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;68;183;190}└──────────────┴{$1}┘{#keys}║",
-      "format": ""
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;32;174;95}┌──────────────┬{$1}┐{#keys}║\u001b[39D",
-      "format": "{#1;38;2;28;237;131} Desktop "
-    },
-    {
-      "type": "command",
-      "key": "║{#38;2;32;174;95}│ {icon}  Desktop   │{$4}│{#keys}║{$2}",
-      "keyIcon": "",
-      "text": "noctalia --version",
-      "format": "Noctalia {~10,15}"
-    },
-    {
-      "type": "wm",
-      "key": "║{#38;2;32;174;95}│ {icon}  Session   │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "display",
-      "key": "║{#38;2;32;174;95}│ {icon}  Display   │{$4}│{#keys}║{$2}",
-      "compactType": "original-with-refresh-rate"
-    },
-    {
-      "type": "gpu",
-      "key": "║{#38;2;32;174;95}│ {icon}  G-Driver  │{$4}│{#keys}║{$2}",
-      "format": "{driver}"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;32;174;95}└──────────────┴{$1}┘{#keys}║",
-      "format": ""
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;185;138;42}┌──────────────┬{$1}┐{#keys}║\u001b[39D",
-      "format": "{#1;38;2;255;214;64} Terminal "
-    },
-    {
-      "type": "shell",
-      "key": "║{#38;2;185;138;42}│ {icon}  Shell     │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "terminal",
-      "key": "║{#38;2;185;138;42}│ {icon}  Terminal  │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "terminalfont",
-      "key": "║{#38;2;185;138;42}│ {icon}  Term Font │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "packages",
-      "key": "║{#38;2;185;138;42}│ {icon}  Packages  │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;185;138;42}└──────────────┴{$1}┘{#keys}║",
-      "format": ""
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;175;54;51}┌──────────────┬{$1}┐{#keys}║\u001b[41D",
-      "format": "{#1;38;2;255;96;88} Development "
-    },
-    {
-      "type": "command",
-      "key": "║{#38;2;175;54;51}│ {icon}  Editor    │{$4}│{#keys}║{$2}",
-      "keyIcon": "",
-      "text": "zeditor --version | cut -d' ' -f2",
-      "format": "zed {}"
-    },
-    {
-      "type": "command",
-      "key": "║{#38;2;175;54;51}│ {icon}  Git       │{$4}│{#keys}║{$2}",
-      "keyIcon": "󰊢",
-      "text": "git version",
-      "format": "git {~12}"
-    },
-    {
-      "type": "font",
-      "key": "║{#38;2;175;54;51}│ {icon}  Interface │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;175;54;51}└──────────────┴{$1}┘{#keys}║",
-      "format": ""
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;157;43;244}┌──────────────┬{$1}┐{#keys}║\u001b[38D",
-      "format": "{#1;38;2;157;43;244} Uptime "
-    },
-    {
-      "type": "uptime",
-      "key": "║{#38;2;157;43;244}│ {icon}  Uptime    │{$4}│{#keys}║{$2}"
-    },
-    {
-      "type": "disk",
-      "key": "║{#38;2;157;43;244}│ {icon}  OS Age    │{$4}│{#keys}║{$2}",
-      "keyIcon": "",
-      "folders": "/",
-      "format": "{create-time:10} [{days} days]"
-    },
-    {
-      "type": "custom",
-      "key": "║{#38;2;157;43;244}└──────────────┴{$1}┘{#keys}║",
-      "format": ""
-    },
-    {
-      "type": "custom",
-      "key": "╚═════════════════{$5}╝",
-      "format": ""
-    }
+    { "type": "title", "format": "{#38;2;196;168;46}{user-name}{#38;2;182;177;177}@{#38;2;255;96;88}{host-name}" },
+    { "type": "custom", "format": "{#38;2;85;87;105}----------------" },
+    { "type": "os", "key": "OS" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "uptime", "key": "Uptime" },
+    { "type": "disk", "key": "OS Age", "folders": "/", "format": "{create-time:10} [{days} days]" },
+    { "type": "datetime", "key": "Fetched", "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} {timezone-name}" },
+    "break",
+    { "type": "cpu", "key": "CPU", "format": "{name} @ {freq-max}" },
+    { "type": "gpu", "key": "GPU" },
+    { "type": "memory", "key": "RAM" },
+    { "type": "disk", "key": "Disk", "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}" },
+    { "type": "battery", "key": "Battery" },
+    "break",
+    { "type": "command", "key": "Desktop", "text": "noctalia --version", "format": "Noctalia {~10,15}" },
+    { "type": "wm", "key": "Session" },
+    { "type": "display", "key": "Display", "compactType": "original-with-refresh-rate" },
+    { "type": "gpu", "key": "G-Driver", "format": "{driver}" },
+    { "type": "font", "key": "Interface" },
+    "break",
+    { "type": "shell", "key": "Shell" },
+    { "type": "terminal", "key": "Terminal" },
+    { "type": "terminalfont", "key": "Term Font" },
+    { "type": "packages", "key": "Packages" },
+    { "type": "command", "key": "Editor", "text": "zeditor --version | cut -d' ' -f2", "format": "zed {}" },
+    { "type": "command", "key": "Git", "text": "git version", "format": "git {~12}" }
   ]
 }

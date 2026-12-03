@@ -102,6 +102,8 @@ in
   };
 
   xdg.configFile."noctalia/palettes/2077.json".source = ../../home/config/noctalia/palettes/2077.json;
+  # animated HUD panels for desktop stickers: ~/.local/share/stickers/*.gif
+  xdg.dataFile."stickers".source = ../../home/stickers;
 
   home.packages = [ syncSettings ];
 }
