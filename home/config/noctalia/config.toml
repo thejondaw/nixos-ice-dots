@@ -54,6 +54,9 @@ capsule_padding = 2.0
 capsule_radius = 0
 capsule_thickness = 0.7
 contact_shadow = true
+font_family = "Rajdhani SemiBold"
+font_scale = 1.25
+font_weight = 600
 
 [bar.Bottom]
 background_opacity = 0.75
@@ -86,6 +89,9 @@ capsule_padding = 2.0
 capsule_radius = 0
 capsule_thickness = 0.7
 contact_shadow = true
+font_family = "Rajdhani SemiBold"
+font_scale = 1.25
+font_weight = 600
 
 [shell]
 clipboard_image_action_command = "satty --filename - --output-filename \"$HOME/Pictures/satty-%Y-%m-%d_%H-%M-%S.png\""
@@ -430,16 +436,16 @@ opacity = 0.9
 [desktop_widgets.widget.desktop-widget-0000000000000007]
 box_height = 0.0
 box_width = 0.0
-cx = 1330.0
+cx = 1328.0
 cy = 480.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
 rotation = 0.0
-type = "pmason314/rss-feeds:feeds"
+type = "thejondaw/rss-feeds:feeds"
 
 [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
-background = true
+background = false
 background_color = "on_primary"
 background_radius = 0
 
@@ -530,16 +536,29 @@ warning_threshold = 20
 
 [plugins]
 enabled = [
-    "pmason314/rss-feeds",
+    "thejondaw/rss-feeds",
+]
+source = [
+    { name = "ice", kind = "path", location = "~/.local/share/noctalia-plugins", enabled = true },
 ]
 
 [notification]
 position = "top_center"
 
-[plugin_settings."pmason314/rss-feeds"]
-feed_1 = "https://feeds.npr.org/1014/rss.xml"
-feed_2 = "https://www.uscis.gov/news/rss-feed/23269"
-feed_3 = "https://news.google.com/rss/search?q=Schaumburg+OR+%22Hoffman+Estates%22+OR+Roselle+OR+%22Hanover+Park%22+police&hl=en-US&gl=US&ceid=US:en"
-title_1 = "NPR Politics"
-title_2 = "USCIS News"
-title_3 = "CPD"
+[plugin_settings."thejondaw/rss-feeds"]
+feed_1 = "https://news.google.com/rss/search?q=Schaumburg+OR+%22Hoffman+Estates%22+OR+Roselle+OR+%22Hanover+Park%22+police&hl=en-US&gl=US&ceid=US:en"
+feed_2 = "https://feeds.npr.org/1014/rss.xml"
+feed_3 = "https://www.uscis.gov/news/rss-feed/23269"
+title_1 = "CPD"
+title_2 = "NPR Politics"
+title_3 = "USCIS News"
+background_color = "on_primary"
+border_color_1 = "error"
+border_color_2 = "error_container"
+font_family = "Rajdhani SemiBold"
+height = 800
+news_color = "hover"
+news_font_size = 18
+title_color = "primary"
+title_font_size = 22
+width = 400

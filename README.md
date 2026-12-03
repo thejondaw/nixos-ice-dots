@@ -143,6 +143,7 @@ pkgs/              own packages: hyprland cursor, google fonts (exo 2, rajdhani)
 home/config/       app configs, folders named as in ~/.config (lutris: ~/.local/share)
 home/wallpapers/   default wallpaper
 home/stickers/     animated HUD panels for Noctalia desktop stickers
+home/noctalia-plugins/  own Noctalia plugins (RSS feeds with a cut-corner frame)
 ```
 
 ## App configs
@@ -164,4 +165,5 @@ Built on the work of these projects:
 - [disko](https://github.com/nix-community/disko): declarative disk layout
 - [zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake): Zen Browser package
 - [cdmorozov/kiroshi-shell](https://github.com/cdmorozov/kiroshi-shell): Arasaka logo in fastfetch, HUD panels for stickers
+- [pmason314/rss-feeds](https://github.com/noctalia-dev/community-plugins): RSS widget, forked in `home/noctalia-plugins`
 - [DanielTallon/nix-packages](https://github.com/DanielTallon/nix-packages): `nixos-chase-glitch` boot splash

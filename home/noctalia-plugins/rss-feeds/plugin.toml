@@ -1,0 +1,185 @@
+id           = "thejondaw/rss-feeds"
+name         = "RSS Feeds ICE"
+version      = "1.0.0"
+author       = "thejondaw (fork of pmason314/rss-feeds by Peter Mason)"
+license      = "MIT"
+icon         = "rss"
+description  = "Recent entries from up to 5 RSS feeds, in a frame with cut corners like hyprcyber."
+plugin_api   = 52
+tags         = ["desktop", "utility"]
+dependencies = ["xdg-open"]
+
+[[setting]]
+key       = "feed_1"
+type      = "string"
+label_key = "settings.feed_1.label"
+default   = ""
+
+[[setting]]
+key       = "title_1"
+type      = "string"
+label_key = "settings.title_1.label"
+default   = ""
+
+[[setting]]
+key       = "feed_2"
+type      = "string"
+label_key = "settings.feed_2.label"
+default   = ""
+
+[[setting]]
+key       = "title_2"
+type      = "string"
+label_key = "settings.title_2.label"
+default   = ""
+
+[[setting]]
+key       = "feed_3"
+type      = "string"
+label_key = "settings.feed_3.label"
+default   = ""
+
+[[setting]]
+key       = "title_3"
+type      = "string"
+label_key = "settings.title_3.label"
+default   = ""
+
+[[setting]]
+key       = "feed_4"
+type      = "string"
+label_key = "settings.feed_4.label"
+default   = ""
+
+[[setting]]
+key       = "title_4"
+type      = "string"
+label_key = "settings.title_4.label"
+default   = ""
+
+[[setting]]
+key       = "feed_5"
+type      = "string"
+label_key = "settings.feed_5.label"
+default   = ""
+
+[[setting]]
+key       = "title_5"
+type      = "string"
+label_key = "settings.title_5.label"
+default   = ""
+
+[[setting]]
+key       = "items_per_feed"
+type      = "int"
+label_key = "settings.items_per_feed.label"
+default   = 5
+min       = 1
+max       = 15
+
+[[setting]]
+key       = "refresh_minutes"
+type      = "int"
+label_key = "settings.refresh_minutes.label"
+default   = 30
+min       = 5
+max       = 1440
+
+# ---- look (fork) ----
+
+[[setting]]
+key       = "width"
+type      = "int"
+label_key = "settings.width.label"
+default   = 380
+min       = 200
+max       = 1200
+
+[[setting]]
+key       = "height"
+type      = "int"
+label_key = "settings.height.label"
+default   = 460
+min       = 150
+max       = 1600
+
+[[setting]]
+key       = "font_family"
+type      = "string"
+label_key = "settings.font_family.label"
+default   = ""
+
+[[setting]]
+key       = "title_font_size"
+type      = "int"
+label_key = "settings.title_font_size.label"
+default   = 15
+min       = 8
+max       = 40
+
+[[setting]]
+key       = "news_font_size"
+type      = "int"
+label_key = "settings.news_font_size.label"
+default   = 13
+min       = 8
+max       = 40
+
+[[setting]]
+key       = "title_color"
+type      = "color"
+label_key = "settings.title_color.label"
+default   = "#C4A82E"
+
+[[setting]]
+key       = "news_color"
+type      = "color"
+label_key = "settings.news_color.label"
+default   = "#B6B1B1"
+
+[[setting]]
+key       = "background_color"
+type      = "color"
+label_key = "settings.background_color.label"
+default   = "#0C1017"
+
+[[setting]]
+key       = "background_opacity"
+type      = "double"
+label_key = "settings.background_opacity.label"
+default   = 0.75
+min       = 0.0
+max       = 1.0
+step      = 0.05
+
+[[setting]]
+key       = "border_color_1"
+type      = "color"
+label_key = "settings.border_color_1.label"
+default   = "#C4A82E"
+
+[[setting]]
+key       = "border_color_2"
+type      = "color"
+label_key = "settings.border_color_2.label"
+default   = "#D14358"
+
+[[setting]]
+key       = "border_width"
+type      = "int"
+label_key = "settings.border_width.label"
+default   = 2
+min       = 0
+max       = 8
+
+[[setting]]
+key       = "corner_size"
+type      = "int"
+label_key = "settings.corner_size.label"
+default   = 24
+min       = 0
+max       = 80
+
+[[desktop_widget]]
+id    = "feeds"
+entry = "widget.luau"
