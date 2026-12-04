@@ -7,11 +7,10 @@
     silent = true;
   };
 
-  # Tool versions per project (node, go…), activated in fish; prebuilt binaries run through nix-ld
-  programs.mise = {
-    enable = true;
-    enableFishIntegration = true;
-  };
+  # mise: its own installer (curl https://mise.run | sh) and `mise self-update`, nixpkgs lags behind projects
+  programs.fish.interactiveShellInit = ''
+    test -x ~/.local/bin/mise; and ~/.local/bin/mise activate fish | source
+  '';
 
   home.packages = with pkgs; [
     claude-code
