@@ -79,5 +79,5 @@
     "kernel.kexec_load_disabled" = 1;
   };
 
-  security.unprivilegedUsernsClone = true; # firejail, podman, browser sandboxes
+  security.unprivilegedUsernsClone = true; # firejail, rootless docker, browser sandboxes
 }

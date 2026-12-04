@@ -11,10 +11,12 @@ order = [
 [bar.default]
 center = [
     "clock",
-    "text_2",
+    "text_1",
     "Clock_2",
-    "text_2",
-    "Clock_3",
+    "text_3",
+    "clock_3",
+    "text_1",
+    "Clock_4",
 ]
 concave_edge_corners = true
 end = [
@@ -315,7 +317,7 @@ show_active_indicator = false
 capsule = false
 color = "secondary"
 font_weight = 700
-format = "{:%a  ∙  %b}"
+format = "{:%a}"
 timezone = "America/Chicago"
 type = "clock"
 
@@ -338,6 +340,35 @@ type = "text"
 
 [widget.button]
 type = "michael-retunzew/hyprland-settings:button"
+
+[widget.Clock_4]
+capsule = false
+color = "secondary"
+font_weight = 700
+format = "{:%m.%d.%y}"
+interactive = false
+timezone = "America/Chicago"
+type = "clock"
+
+[widget.clock_3]
+capsule = false
+color = "secondary"
+format = "{:%b}"
+timezone = "America/Chicago"
+type = "clock"
+
+[widget.text_1]
+capsule = false
+color = "error_container"
+interactive = false
+text = " | "
+type = "text"
+
+[widget.text_3]
+color = "secondary_container"
+interactive = false
+text = "∙"
+type = "text"
 
 [calendar]
 enabled = true
@@ -389,10 +420,10 @@ stat = "net_rx"
 stat2 = "net_tx"
 
 [desktop_widgets.widget.desktop-widget-0000000000000004]
-box_height = 240.0
-box_width = 496.0
-cx = 264.0
-cy = 768.0
+box_height = 224.0
+box_width = 320.0
+cx = 160.0
+cy = 784.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
@@ -404,10 +435,10 @@ background = false
 opacity = 0.9
 
 [desktop_widgets.widget.desktop-widget-0000000000000005]
-box_height = 224.0
-box_width = 496.0
-cx = 264.0
-cy = 176.0
+box_height = 176.0
+box_width = 320.0
+cx = 160.0
+cy = 328.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
@@ -419,14 +450,14 @@ background = false
 opacity = 0.9
 
 [desktop_widgets.widget.desktop-widget-0000000000000006]
-box_height = 192.0
-box_width = 496.0
-cx = 264.0
-cy = 384.0
+box_height = 176.0
+box_width = 320.0
+cx = 160.0
+cy = 152.0
 output = "eDP-1"
 placement_height = 960.0
 placement_width = 1536.0
-rotation = 0.0
+rotation = -0.0
 type = "sticker"
 
 [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
@@ -548,15 +579,15 @@ position = "top_center"
 [plugin_settings."thejondaw/rss-feeds"]
 feed_1 = "https://news.google.com/rss/search?q=Schaumburg+OR+%22Hoffman+Estates%22+OR+Roselle+OR+%22Hanover+Park%22+police&hl=en-US&gl=US&ceid=US:en"
 feed_2 = "https://feeds.npr.org/1014/rss.xml"
-feed_3 = "https://www.uscis.gov/news/rss-feed/23269"
+feed_3 = ""
 title_1 = "CPD"
 title_2 = "NPR Politics"
-title_3 = "USCIS News"
+title_3 = ""
 background_color = "on_primary"
 border_color_1 = "error"
 border_color_2 = "error_container"
 font_family = "Rajdhani SemiBold"
-height = 790
+height = 650
 news_color = "hover"
 news_font_size = 18
 title_color = "primary"

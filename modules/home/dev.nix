@@ -33,8 +33,7 @@
     statix
 
     # Containers
-    podman-compose
-    distrobox # throwaway distros (debian, arch, fedora) on podman
+    distrobox # throwaway distros (debian, arch, fedora) on docker
     distroshelf # distrobox GUI
     dive # Image layers
     skopeo # Copy/Inspect images between registries
@@ -45,7 +44,7 @@
     k9s
     kubernetes-helm
     kubectx # kubectx + kubens
-    kind # Local clusters on podman
+    kind # Local clusters on docker
 
     # IaC
     terraform
@@ -75,7 +74,6 @@
 
   home.sessionVariables = {
     UV_PYTHON_PREFERENCE = "only-managed";
-    KIND_EXPERIMENTAL_PROVIDER = "podman";
     MISE_NODE_COMPILE = "false"; # download prebuilt node, never build it from source
   };
 }

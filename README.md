@@ -45,7 +45,7 @@ The whole system, from kernel to terminal colors, is described in code and rebui
   account changes, boot and persistence locations.
 - **Other**: sudo-rs, locked root, ClamAV for manual scans, checks on every commit (gitleaks, nix linters).
 
-Also: hibernation, rootless podman, libvirt, DevOps/security tooling.
+Also: hibernation, rootless docker, libvirt, DevOps/security tooling.
 
 ## Install
 

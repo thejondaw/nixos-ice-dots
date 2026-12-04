@@ -1,10 +1,10 @@
 { user, ... }:
 
 {
-  virtualisation.podman = {
+  # Docker as your own user: no root daemon, no docker group, published ports stay behind the firewall
+  virtualisation.docker.rootless = {
     enable = true;
-    dockerCompat = true;
-    defaultNetwork.settings.dns_enabled = true;
+    setSocketVariable = true; # DOCKER_HOST points at your daemon
   };
 
   systemd.services."user@".serviceConfig.Delegate = "cpu cpuset io memory pids";
