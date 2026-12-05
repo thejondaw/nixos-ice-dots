@@ -26,6 +26,7 @@ end = [
     "input_volume",
     "spacer_1",
     "keyboard_layout",
+    "block_2",
 ]
 margin_edge = 8
 margin_ends = 8
@@ -46,7 +47,7 @@ start = [
 thickness = 35
 background_opacity = 0.75
 border_width = 2.0
-padding = 15
+padding = 10
 radius = 0
 capsule_group = []
 border = "secondary_container"
@@ -165,7 +166,7 @@ variant = "destructive"
 Russian = "RU"
 
 [shell.launcher]
-app_grid = true
+app_grid = false
 default_view = "all"
 sort_by_usage = false
 track_usage = false
@@ -379,7 +380,17 @@ foreground = "on_secondary"
 padding = 8
 stripe_color = "secondary"
 stripe_width = 6
-stripes = 3
+stripes = 2
+type = "thejondaw/slant-block:block"
+enabled = false
+
+[widget.block_2]
+enabled = false
+fill = "hover"
+font_family = "GeistMono Nerd Font"
+foreground = "on_primary"
+slant = "left"
+stripe_color = "secondary"
 type = "thejondaw/slant-block:block"
 
 [calendar]
@@ -600,9 +611,9 @@ background_color = "on_primary"
 border_color_1 = "error"
 border_color_2 = "error_container"
 font_family = "Rajdhani SemiBold"
-height = 650
+height = 750
 news_color = "hover"
-news_font_size = 18
+news_font_size = 22
 title_color = "primary"
-title_font_size = 22
+title_font_size = 26
 width = 400
