@@ -9,7 +9,7 @@
       pull.rebase = true;
       push.autoSetupRemote = true;
     };
-    # Commits signed with the SSH Key (Add it on GitHub as a Signing Key)
+    # Commits signed with SSH key (add on GitHub as Signing Key)
     signing = {
       format = "ssh";
       key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";

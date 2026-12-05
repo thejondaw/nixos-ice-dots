@@ -17,7 +17,7 @@
     "org/gnome/calculator".refresh-interval = 0;
   };
 
-  # thumbnails show what images and videos were opened, even after the files are gone: wiped nightly
+  # Thumbnails reveal opened files after deletion: wiped nightly
   systemd.user.services.clear-thumbnails = {
     Unit.Description = "Clear the thumbnail cache";
     Service = {
@@ -28,12 +28,12 @@
   systemd.user.timers.clear-thumbnails = {
     Timer = {
       OnCalendar = "00:00";
-      Persistent = true; # laptop asleep at midnight: runs on wake
+      Persistent = true; # Asleep at midnight: runs on wake
     };
     Install.WantedBy = [ "timers.target" ];
   };
 
-  # nometa <files>: strip EXIF and other metadata before sending photos or screenshots
+  # nometa <files>: strip EXIF etc. before sending
   home.packages = [ pkgs.exiftool ];
   programs.fish.shellAbbrs.nometa = "exiftool -all= -overwrite_original";
 }

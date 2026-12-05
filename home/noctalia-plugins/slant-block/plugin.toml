@@ -1,0 +1,115 @@
+id          = "thejondaw/slant-block"
+name        = "Slant Block"
+version     = "1.0.0"
+author      = "thejondaw"
+license     = "MIT"
+icon        = "slash"
+description = "A filled bar block with slanted edges and // stripes: a logo, a name, any text."
+plugin_api  = 52
+tags        = ["bar", "decoration"]
+
+[[widget]]
+id              = "block"
+entry           = "widget.luau"
+hover_highlight = false
+
+  [widget.actions]
+  left = "panel-toggle launcher"
+
+  [[widget.setting]]
+  key       = "text"
+  type      = "string"
+  label_key = "settings.text.label"
+  default   = ""
+
+  [[widget.setting]]
+  key       = "font_family"
+  type      = "string"
+  label_key = "settings.font_family.label"
+  default   = "GeistMono Nerd Font"
+
+  [[widget.setting]]
+  key       = "font_size"
+  type      = "int"
+  label_key = "settings.font_size.label"
+  default   = 16
+  min       = 6
+  max       = 40
+
+  [[widget.setting]]
+  key       = "fill"
+  type      = "color"
+  label_key = "settings.fill.label"
+  default   = "#D14358"
+
+  [[widget.setting]]
+  key       = "foreground"
+  type      = "color"
+  label_key = "settings.foreground.label"
+  default   = "#0C1017"
+
+  [[widget.setting]]
+  key       = "slant"
+  type      = "select"
+  label_key = "settings.slant.label"
+  default   = "right"
+  options   = [
+    { value = "right", label_key = "settings.slant.right" },
+    { value = "left", label_key = "settings.slant.left" },
+    { value = "both", label_key = "settings.slant.both" },
+    { value = "none", label_key = "settings.slant.none" },
+  ]
+
+  [[widget.setting]]
+  key       = "slant_width"
+  type      = "int"
+  label_key = "settings.slant_width.label"
+  default   = 10
+  min       = 0
+  max       = 60
+
+  [[widget.setting]]
+  key       = "height"
+  type      = "int"
+  label_key = "settings.height.label"
+  default   = 22
+  min       = 8
+  max       = 80
+
+  [[widget.setting]]
+  key       = "padding"
+  type      = "int"
+  label_key = "settings.padding.label"
+  default   = 10
+  min       = 0
+  max       = 60
+
+  [[widget.setting]]
+  key       = "stripes"
+  type      = "int"
+  label_key = "settings.stripes.label"
+  default   = 2
+  min       = 0
+  max       = 6
+
+  [[widget.setting]]
+  key       = "stripe_color"
+  type      = "color"
+  label_key = "settings.stripe_color.label"
+  default   = "#D14358"
+
+  [[widget.setting]]
+  key       = "offset_x"
+  type      = "int"
+  label_key = "settings.offset_x.label"
+  default   = 0
+  min       = -100
+  max       = 100
+
+  [[widget.setting]]
+  key       = "stripe_width"
+  type      = "int"
+  label_key = "settings.stripe_width.label"
+  default   = 4
+  min       = 1
+  max       = 20

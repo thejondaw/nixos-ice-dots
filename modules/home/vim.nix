@@ -22,22 +22,22 @@
 
       # Git
       vim-fugitive # :G status/diff/blame
-      vim-gitgutter # diff signs in the sign column
+      vim-gitgutter # Diff signs
 
       # Navigation
-      vim-vinegar # adds "-" to jump into netrw, nothing else changes
-      fzf-vim # :Files, :Buffers, :Rg (uses the fzf binary above)
+      vim-vinegar # "-" jumps into netrw
+      fzf-vim # :Files, :Buffers, :Rg
 
       # Editing
-      vim-commentary # gcc / gc{motion} to toggle comments
-      vim-surround # cs/ys/ds for quotes and brackets
-      auto-pairs # auto-close brackets and quotes
+      vim-commentary # gcc / gc{motion} toggle comments
+      vim-surround # cs/ys/ds quotes and brackets
+      auto-pairs # Auto-close brackets and quotes
 
-      # Diagnostics and syntax, without a Node-based LSP client
-      ale # async lint/fix using whatever linters are on PATH
-      vim-polyglot # syntax/indent for languages vim doesn't ship
+      # Diagnostics + syntax, no Node LSP
+      ale # Async lint/fix with linters on PATH
+      vim-polyglot # Syntax/indent vim lacks
 
-      # statusline in terminal colors (noctalia palette via kitty)
+      # Statusline in terminal colors (Noctalia via kitty)
       vim-airline
       vim-airline-themes
     ];

@@ -1,4 +1,4 @@
-# devices: bluetooth, firmware, monitor i2c, fingerprint reader
+# Devices: bluetooth, firmware, monitor i2c, fingerprint
 {
   host,
   lib,

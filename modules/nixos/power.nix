@@ -10,8 +10,8 @@ let
 in
 lib.mkMerge [
   {
-    services.power-profiles-daemon.enable = true; # keeps nixos-hardware from enabling TLP
-    services.thermald.enable = host.gpu.intel; # Intel only; built-in Intel graphics means an Intel CPU
+    services.power-profiles-daemon.enable = true; # Keeps nixos-hardware from enabling TLP
+    services.thermald.enable = host.gpu.intel; # Intel ONLY; Intel iGPU = Intel CPU
     services.upower.enable = true;
   }
 

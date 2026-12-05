@@ -1,5 +1,5 @@
-# DNS: mullvad tunnel DNS while connected, else encrypted DoT to mullvad (same blocklists)
-# network DNS from DHCP is never used, except `sudo dns-portal on` for wifi login pages
+# DNS: Mullvad tunnel DNS when connected, else DoT to Mullvad (same blocklists)
+# DHCP DNS NEVER used, except `sudo dns-portal on` for wifi login pages
 {
   config,
   lib,
@@ -12,7 +12,7 @@ let
   portalFlag = "/run/dns-portal";
   wifiDns = "${pkgs.networkmanager}/bin/nmcli -g IP4.DNS,IP6.DNS device show";
 
-  # ads, trackers, malware, social media; like the mullvad app settings
+  # Ads, trackers, malware, social media (like Mullvad app)
   noVpnConf = pkgs.writeText "no-vpn.conf" ''
     [Resolve]
     DNS=194.242.2.5#extended.dns.mullvad.net 2a07:e340::5#extended.dns.mullvad.net
@@ -31,7 +31,7 @@ let
       want() {
         if ip link show wg0-mullvad >/dev/null 2>&1 || [ -e ${portalFlag} ]; then echo vpn; else echo dot; fi
       }
-      # tunnel can flap during reconnect: reapply until state holds for a second
+      # Tunnel flaps during reconnect: reapply until state holds 1 s
       applied=""
       for _ in 1 2 3 4 5; do
         w=$(want)
@@ -49,7 +49,7 @@ let
     '';
   };
 
-  # captive portal: hand the network's own DNS to resolved for a while
+  # Captive portal: network DNS to resolved for a while
   dnsPortal = pkgs.writeShellApplication {
     name = "dns-portal";
     runtimeInputs = with pkgs; [
@@ -91,8 +91,8 @@ let
   };
 in
 {
-  # NetworkManager keeps DHCP DNS to itself (no plaintext queries to the ISP);
-  # mullvad talks to resolved directly, so the tunnel DNS still works
+  # NM keeps DHCP DNS to itself (no plaintext queries to ISP);
+  # Mullvad talks to resolved directly: tunnel DNS still works
   networking.networkmanager = {
     dns = lib.mkForce "none";
     settings.main.systemd-resolved = false; # dns=none alone still pushes link DNS
@@ -102,7 +102,7 @@ in
     enable = true;
     settings.Resolve = {
       FallbackDNS = "";
-      # no LLMNR/mDNS answers on public wifi (port 5355 was open on all interfaces)
+      # No LLMNR/mDNS answers on public wifi
       LLMNR = false;
       MulticastDNS = false;
     };
@@ -113,7 +113,7 @@ in
     dnsPortal
   ];
 
-  # rerun when the mullvad tunnel appears or goes away
+  # Rerun when Mullvad tunnel appears/disappears
   services.udev.extraRules = ''
     SUBSYSTEM=="net", KERNEL=="wg0-mullvad", ACTION=="add|remove", RUN+="${pkgs.systemd}/bin/systemctl restart --no-block dns-mode.service"
   '';

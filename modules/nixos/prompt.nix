@@ -1,5 +1,5 @@
-# starship prompt for every user, root included (same look; root's name in dark red)
-# left: system icon, user, folder; right: repo and project info; second line: the arrow
+# Starship prompt for ALL users, root too (root name dark red)
+# Left: OS icon, user, dir; right: repo + project info; 2nd line: arrow
 _:
 
 {
@@ -31,7 +31,7 @@ _:
         truncation_symbol = "";
       };
 
-      # repo: branch, detached commit, rebase/merge state, lines changed, file status
+      # Repo: branch, detached commit, rebase/merge state, diff lines, file status
       git_branch = {
         format = "[$symbol$branch(:$remote_branch)]($style) ";
         symbol = " ";
@@ -56,7 +56,7 @@ _:
         style = "#D7A23A";
       };
 
-      # project: nix shell, package version, language versions, containers
+      # Project: nix shell, package version, languages, containers
       nix_shell = {
         format = "[$symbol$state]($style) ";
         symbol = " ";
@@ -71,7 +71,7 @@ _:
         format = "[$symbol$version( $virtualenv)]($style) ";
         symbol = "󰌠 ";
         style = "#00AFAF";
-        # only inside a virtualenv
+        # ONLY inside a virtualenv
         detect_extensions = [ ];
         detect_files = [ ];
       };

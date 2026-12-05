@@ -14,7 +14,7 @@ hl.config({
         enable_swallow = true,
         swallow_regex = "(kitty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)",
         vrr = 3,
-        focus_on_activate = true, -- an app asking for focus (link opened in telegram) jumps to its window
+        focus_on_activate = true, -- App asking for focus (link from Telegram) gets it
     },
     render = {
         direct_scanout = 2,

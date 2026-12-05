@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "text": { "label": "Text or icon (Nerd Font glyph,  is NixOS)" },
+    "font_family": { "label": "Font" },
+    "font_size": { "label": "Font size" },
+    "fill": { "label": "Block color" },
+    "foreground": { "label": "Text color" },
+    "slant": {
+      "label": "Slanted edge",
+      "right": "Right",
+      "left": "Left",
+      "both": "Both",
+      "none": "None"
+    },
+    "slant_width": { "label": "Slant width (px)" },
+    "height": { "label": "Height (px), the bar clips it to the capsule" },
+    "padding": { "label": "Space around the text (px)" },
+    "stripes": { "label": "// stripes on the slanted side (0 = none)" },
+    "stripe_color": { "label": "Stripe color" },
+    "stripe_width": { "label": "Stripe width (px)" },
+    "offset_x": { "label": "Shift left (-) / right (+), px; the bar's gaps stay as they are" }
+  }
+}

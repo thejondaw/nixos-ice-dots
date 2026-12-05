@@ -6,7 +6,7 @@
     enable = true;
     wifi = {
       powersave = true;
-      # new MAC per network and per scan
+      # New MAC per network and per scan
       macAddress = "random";
       scanRandMacAddress = true;
     };
@@ -14,6 +14,6 @@
 
   services.mullvad-vpn = {
     enable = true;
-    package = pkgs.mullvad-vpn; # with GUI
+    package = pkgs.mullvad-vpn; # With GUI
   };
 }

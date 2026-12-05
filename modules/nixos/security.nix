@@ -1,4 +1,4 @@
-# base hardening: root, tpm, pam, sudo, ssh, firewall, apparmor, usbguard
+# Base hardening: root, TPM, PAM, sudo, SSH, firewall, AppArmor, USBGuard
 {
   host,
   pkgs,
@@ -18,12 +18,12 @@
     tctiEnvironment.enable = true;
   };
 
-  # fingerprint (reader in hardware.nix)
+  # Fingerprint (reader in hardware.nix)
   security.pam.services = {
-    # first login by password: it unlocks gnome-keyring, a finger cant
+    # FIRST login by password: unlocks gnome-keyring, finger can't
     greetd.fprintAuth = false;
     sudo.fprintAuth = host.fingerprint;
-    login.fprintAuth = host.fingerprint; # noctalia lock screen
+    login.fprintAuth = host.fingerprint; # Noctalia lock screen
   };
 
   services.openssh = {
@@ -38,22 +38,22 @@
 
   networking.firewall.enable = true;
 
-  # sudo in rust, executable by wheel only; uses the same pam "sudo" service (fingerprint)
+  # sudo-rs, wheel ONLY; same PAM "sudo" service (fingerprint)
   security.sudo.enable = false;
   security.sudo-rs = {
     enable = true;
     execWheelOnly = true;
   };
 
-  # d-bus calls go through apparmor profiles (firejail one allows d-bus)
+  # D-Bus calls through AppArmor profiles (firejail one allows D-Bus)
   services.dbus.apparmor = "enabled";
 
   security.apparmor = {
     enable = true;
     killUnconfinedConfinables = true;
-    # apparmor alone loads no profiles: this one confines every firejail sandbox
+    # AppArmor alone loads no profiles: this one confines EVERY firejail sandbox
     policies.firejail-default.profile = builtins.readFile "${pkgs.firejail}/etc/apparmor.d/firejail-default";
-    # profile only allows exec from /usr, /bin, /opt: add the nix store
+    # Profile allows exec ONLY from /usr, /bin, /opt: add nix store
     includes."local/firejail-default" = "/{,run/firejail/mnt/oroot/}nix/store/** ix,";
     packages = with pkgs; [
       apparmor-utils
@@ -61,16 +61,16 @@
     ];
   };
 
-  # blocks every usb device not listed below
+  # Blocks EVERY USB device not listed
   services.usbguard = {
     enable = host.usbguard;
     dbus.enable = true;
     implicitPolicyTarget = "block";
-    # device list: hosts/<host>/usbguard.nix
+    # Device list: hosts/<host>/usbguard.nix
   };
 
-  # explicit, kernel defaults can change: ptrace only on own children, no kernel log /
-  # unprivileged bpf for users, hardened bpf jit, no kexec into another kernel
+  # Explicit, kernel defaults can change: ptrace ONLY own children, no kernel log,
+  # no unprivileged BPF, hardened BPF JIT, no kexec
   boot.kernel.sysctl = {
     "kernel.yama.ptrace_scope" = 1;
     "kernel.dmesg_restrict" = 1;

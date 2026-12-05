@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fast checks on staged files; full checks: nix flake check
+# Fast checks on staged files; full: nix flake check
 set -euo pipefail
 
 gitleaks git --pre-commit --staged --redact --no-banner
@@ -8,7 +8,7 @@ mapfile -t nix < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix')
 [ ${#nix[@]} -eq 0 ] && exit 0
 
 nixfmt --check "${nix[@]}" || { echo "run: nix fmt"; exit 1; }
-# generated hardware configs keep unused args
+# Generated hardware configs keep unused args
 mapfile -t own < <(git diff --cached --name-only --diff-filter=ACM -- '*.nix' ':!hosts/*/hardware-configuration.nix')
 [ ${#own[@]} -eq 0 ] || deadnix --fail "${own[@]}"
 statix check .

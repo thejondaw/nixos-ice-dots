@@ -15,7 +15,7 @@
     kernelPackages = pkgs.linuxPackages_latest;
 
     loader = {
-      # with secure boot replaced by lanzaboote, its settings (limit, editor) still apply
+      # Lanzaboote replaces it; settings (limit, editor) still apply
       systemd-boot = {
         enable = lib.mkForce (!host.secureBoot);
         configurationLimit = 10;
@@ -25,7 +25,7 @@
       timeout = 2;
     };
 
-    # secure boot: signs every generation with keys from sbctl
+    # Secure Boot: signs EVERY generation with sbctl keys
     lanzaboote = {
       enable = host.secureBoot;
       pkiBundle = "/var/lib/sbctl";
@@ -35,11 +35,11 @@
     initrd.verbose = false;
     consoleLogLevel = 3;
 
-    # boot splash: nixos logo with a light chasing round it and a glitch burst; shows the luks pin prompt
+    # Boot splash: NixOS logo, chasing light, glitch burst; LUKS PIN prompt
     plymouth = {
       enable = true;
       theme = "nixos-chase-glitch";
-      # the theme always says "Enter Password:"; show systemd's own prompt instead (PIN with TPM, else password)
+      # Theme always says "Enter Password:": show systemd prompt (PIN with TPM, else password)
       themePackages = [
         (
           inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.plymouth-nixos-chase-glitch.overrideAttrs

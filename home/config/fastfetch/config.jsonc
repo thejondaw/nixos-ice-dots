@@ -1,4 +1,4 @@
-// Arasaka logo from cdmorozov/kiroshi-shell (MIT); colors from noctalia's 2077 palette
+// Arasaka logo: cdmorozov/kiroshi-shell (MIT); colors: Noctalia 2077 palette
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {

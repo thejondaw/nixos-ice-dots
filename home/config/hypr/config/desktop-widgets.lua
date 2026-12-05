@@ -1,4 +1,4 @@
--- Noctalia desktop widgets only on an empty workspace: any window there, floating too, hides them
+-- Noctalia desktop widgets ONLY on empty workspace (floating windows count)
 local shown = nil
 
 local function windowsHere()
@@ -15,7 +15,7 @@ local function update()
     end
 end
 
--- a closing window is still counted when its event fires: check a moment later
+-- Closing window still counted when its event fires: check a bit later
 local function updateSoon()
     hl.timer(update, { timeout = 50, type = "oneshot" })
 end

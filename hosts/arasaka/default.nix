@@ -1,4 +1,4 @@
-# hardware of this machine: generated config, disk layout, vendor modules, usb allow list
+# Machine hardware: generated config, disks, vendor modules, USB allow list
 { inputs, ... }:
 
 {

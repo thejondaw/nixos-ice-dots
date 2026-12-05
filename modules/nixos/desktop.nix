@@ -1,4 +1,4 @@
-# Hyprland session with UWSM, Noctalia Greeter login, portals and keyring.
+# Hyprland session (UWSM), Noctalia Greeter login, portals, keyring
 {
   inputs,
   lib,

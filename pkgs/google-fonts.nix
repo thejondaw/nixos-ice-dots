@@ -9,7 +9,7 @@ let
         url = "https://raw.githubusercontent.com/google/fonts/main/ofl/${dir}/${
           builtins.replaceStrings [ "[" "]" ] [ "%5B" "%5D" ] file
         }";
-        name = builtins.replaceStrings [ "[" "]" ] [ "_" "_" ] file; # store names cant hold brackets
+        name = builtins.replaceStrings [ "[" "]" ] [ "_" "_" ] file; # Store names can't hold brackets
         inherit hash;
       }
     ) files;

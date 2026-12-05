@@ -1,10 +1,10 @@
 { user, ... }:
 
 {
-  # Docker as your own user: no root daemon, no docker group, published ports stay behind the firewall
+  # Docker as own user: no root daemon, no docker group, ports behind firewall
   virtualisation.docker.rootless = {
     enable = true;
-    setSocketVariable = true; # DOCKER_HOST points at your daemon
+    setSocketVariable = true; # DOCKER_HOST -> your daemon
   };
 
   systemd.services."user@".serviceConfig.Delegate = "cpu cpuset io memory pids";
@@ -17,7 +17,7 @@
 
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
-  # vms reach only libvirt's dhcp + dns on the host
+  # VMs reach ONLY libvirt DHCP + DNS on host
   networking.firewall.interfaces.virbr0 = {
     allowedUDPPorts = [
       53

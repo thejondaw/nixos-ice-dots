@@ -1,10 +1,10 @@
-# Zed: keys below are reapplied on every rebuild, anything else set in Zed stays local
+# Zed: keys below reapplied every rebuild, the rest stays local
 { pkgs, ... }:
 
 {
   programs.zed-editor = {
     enable = true;
-    # Nix language server + Formatter for the Nix extension
+    # Nix LSP + formatter for Nix extension
     extraPackages = with pkgs; [
       nixd
       nixfmt
@@ -33,7 +33,7 @@
       markdown_preview.font_size = 18;
 
       # Motion and highlights
-      cursor_animation.enabled = true; # cursor glides to the new position
+      cursor_animation.enabled = true; # Cursor glides to new position
       cursor_shape = "bar";
       cursor_blink = true;
       current_line_highlight = "all";
@@ -44,7 +44,7 @@
         active_line_width = 2;
       };
       active_pane_modifiers.inactive_opacity = 0.85; # Dim unfocused splits
-      # VSCode-like MiniMap: every editor, visible viewport box, current line marked
+      # VSCode-like minimap: every editor, viewport box, current line
       minimap = {
         show = "always";
         display_in = "all_editors";
@@ -53,7 +53,7 @@
         current_line_highlight = "line";
         max_width_columns = 100;
       };
-      scrollbar.show = "never"; # The MiniMap does the job
+      scrollbar.show = "never"; # Minimap does the job
       sticky_scroll.enabled = false;
       tabs = {
         file_icons = true;
@@ -80,7 +80,7 @@
       ensure_final_newline_on_save = true;
       remove_trailing_whitespace_on_save = true;
       inlay_hints.enabled = true;
-      git.inline_blame.delay_ms = 600; # Blame only after a pause on a line
+      git.inline_blame.delay_ms = 600; # Blame ONLY after pause on a line
       show_edit_predictions = false;
 
       terminal = {
@@ -97,7 +97,7 @@
         formatter.external.command = "nixfmt";
       };
 
-      # Nix updates Zed; No Telemetry
+      # Nix updates Zed; no telemetry
       auto_update = false;
       telemetry = {
         diagnostics = false;

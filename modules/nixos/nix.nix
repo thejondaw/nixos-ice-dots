@@ -14,7 +14,7 @@
         "nix-command"
         "flakes"
       ];
-      # only root: trusted users can make the daemon run commands as root
+      # ONLY root: trusted users can make daemon run commands as root
       trusted-users = [ "root" ];
       substituters = [
         "https://hyprland.cachix.org"
@@ -32,7 +32,7 @@
 
   nixpkgs.overlays = [
     (_: prev: {
-      # claude-code, zed from unstable, they move faster than stable
+      # claude-code, zed from unstable: move faster than stable
       inherit
         (import inputs.nixpkgs-unstable {
           inherit (prev.stdenv.hostPlatform) system;

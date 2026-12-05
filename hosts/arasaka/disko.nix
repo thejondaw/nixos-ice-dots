@@ -1,8 +1,8 @@
-# disk layout: EFI, encrypted swap (hibernation), encrypted XFS root
+# Disk layout: EFI, encrypted swap (hibernation), encrypted XFS root
 { inputs, ... }:
 
 let
-  # TRIM through LUKS + no dm-crypt queues (NVMe); shows which blocks are used, not their content
+  # TRIM through LUKS, no dm-crypt queues (NVMe); leaks used blocks, NOT content
   luksSettings = {
     allowDiscards = true;
     bypassWorkqueues = true;
@@ -28,7 +28,7 @@ in
           };
         };
 
-        # swap holds the RAM image on hibernate: at least the size of RAM
+        # Holds RAM image on hibernate: >= RAM
         swap = {
           size = "32G";
           content = {

@@ -48,7 +48,7 @@ in
     font-name = "Exo 2 14";
   };
 
-  # Session ENV (merged into the file from hyprland.nix)
+  # Session env (merged into uwsm/env from hyprland.nix)
   xdg.configFile."uwsm/env".text = ''
     export QT_QPA_PLATFORMTHEME="qt6ct"
     export HYPRCURSOR_THEME="hyprcursor_logo"
@@ -68,7 +68,7 @@ in
       color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
       custom_palette = true;
       icon_theme = "WhiteSur-dark";
-      # Open/Save via the FileChooser portal (Luciole), see nixos/desktop.nix
+      # Open/Save via FileChooser portal (Luciole), see nixos/desktop.nix
       standard_dialogs = "xdgdesktopportal";
       style = "Fusion";
     };

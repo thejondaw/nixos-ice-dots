@@ -8,7 +8,7 @@
 }:
 
 let
-  # Sync-Settings: Copy Noctalia settings changed in its GUI back into the repo (runs before every Rebuild)
+  # sync-settings: Noctalia GUI changes -> repo (runs before rebuild)
   syncSettings =
     pkgs.writers.writePython3Bin "sync-settings"
       {
@@ -102,9 +102,9 @@ in
   };
 
   xdg.configFile."noctalia/palettes/2077.json".source = ../../home/config/noctalia/palettes/2077.json;
-  # animated HUD panels for desktop stickers: ~/.local/share/stickers/*.gif
+  # Animated HUD panels for desktop stickers
   xdg.dataFile."stickers".source = ../../home/stickers;
-  # own noctalia plugins, a "path" source in config.toml: ~/.local/share/noctalia-plugins
+  # Own Noctalia plugins (path source in config.toml)
   xdg.dataFile."noctalia-plugins".source = ../../home/noctalia-plugins;
 
   home.packages = [ syncSettings ];

@@ -32,19 +32,19 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hyprland, noctalia: own nixpkgs, else their cachix builds miss
+    # Hyprland, Noctalia: own nixpkgs, else cachix builds miss
     hyprland.url = "github:hyprwm/Hyprland/v0.57.0";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     luciole = {
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    # plymouth boot splash
+    # Plymouth boot splash
     nix-packages = {
       url = "github:DanielTallon/nix-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # chamfered window corners
+    # Chamfered window corners
     hyprcyber = {
       url = "github:thejondaw/hyprcyber";
       inputs.hyprland.follows = "hyprland";
@@ -54,7 +54,7 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # disk layout as code: partitions a fresh disk on install, mounts it on every boot
+    # Disk layout: partitions on install, mounts on boot
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -68,10 +68,10 @@
       inherit (nixpkgs) lib;
       pkgs = nixpkgs.legacyPackages.${system};
 
-      # every folder in hosts/ is a machine, named after the folder: --flake .#<folder>
+      # Each hosts/<name> = machine: --flake .#<name>
       hosts = lib.attrNames (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts));
 
-      # overrides: host.nix values replaced, for the check with every feature off
+      # overrides: host.nix values to replace (minimal check)
       mkHost =
         name: overrides:
         let
@@ -93,7 +93,7 @@
           ];
         };
 
-      # lint check over the repo: `nix flake check`
+      # Lint check: nix flake check
       lint =
         name: cmd:
         pkgs.runCommand "lint-${name}" { } ''
@@ -108,7 +108,7 @@
 
       formatter.${system} = pkgs.nixfmt-tree;
 
-      # tools to install the system and work on this repo: `nix develop`
+      # Install + repo tools: nix develop
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           git
@@ -129,7 +129,7 @@
         deadnix = lint "deadnix" "${pkgs.deadnix}/bin/deadnix --fail --exclude ${generated} -- .";
         statix = lint "statix" "${pkgs.statix}/bin/statix check .";
 
-        # same machine with every optional feature off must build too
+        # Same machine with ALL features off must build too
         minimal =
           (mkHost (lib.head hosts) {
             secureBoot = false;
@@ -146,7 +146,7 @@
             };
           }).config.system.build.toplevel;
       }
-      # every host must build
+      # EVERY host must build
       // lib.genAttrs hosts (name: self.nixosConfigurations.${name}.config.system.build.toplevel);
     };
 }

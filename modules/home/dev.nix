@@ -7,7 +7,7 @@
     silent = true;
   };
 
-  # mise: its own installer (curl https://mise.run | sh) and `mise self-update`, nixpkgs lags behind projects
+  # mise: own installer (curl https://mise.run | sh) + `mise self-update`; nixpkgs lags
   programs.fish.interactiveShellInit = ''
     test -x ~/.local/bin/mise; and ~/.local/bin/mise activate fish | source
   '';
@@ -16,8 +16,8 @@
     claude-code
 
     (python3.withPackages (ps: [ ps.pillow ]))
-    uv # VENVs, dependencies, other Python versions, pipx-style tools
-    ruff # Linter + Formatter
+    uv # Venvs, deps, Python versions, pipx-style tools
+    ruff # Linter + formatter
 
     gnumake
 
@@ -27,16 +27,16 @@
     pre-commit
     gitleaks
 
-    # Nix linters (Repo Pre-Commit hook)
+    # Nix linters (pre-commit hook)
     nixfmt
     deadnix
     statix
 
     # Containers
-    distrobox # throwaway distros (debian, arch, fedora) on docker
-    distroshelf # distrobox GUI
+    distrobox # Throwaway distros on docker
+    distroshelf # Distrobox GUI
     dive # Image layers
-    skopeo # Copy/Inspect images between registries
+    skopeo # Copy/inspect images between registries
     hadolint # Dockerfile linter
 
     # Kubernetes
@@ -52,8 +52,8 @@
     ansible
 
     # Security scanners
-    trivy # Images, FileSystems, IaC, SBOM
-    grype # Vulnerabilities from SBOMs/Images
+    trivy # Images, filesystems, IaC, SBOM
+    grype # Vulns from SBOMs/images
     syft # SBOM generation
     semgrep # SAST
     checkov # IaC misconfigurations
@@ -74,6 +74,6 @@
 
   home.sessionVariables = {
     UV_PYTHON_PREFERENCE = "only-managed";
-    MISE_NODE_COMPILE = "false"; # download prebuilt node, never build it from source
+    MISE_NODE_COMPILE = "false"; # Prebuilt node, NEVER compile
   };
 }

@@ -1,5 +1,5 @@
-# Hyprland logo cursor (https://github.com/hyprcow/hyprland_theme), traced to svg with a thicker line:
-# vector hyprcursor for Hyprland, xcursor rendered from the same svg for GTK/Qt/Electron
+# Hyprland logo cursor (hyprcow/hyprland_theme), traced to SVG, thicker line
+# Vector hyprcursor for Hyprland, xcursor from same SVG for GTK/Qt/Electron
 { pkgs }:
 
 pkgs.stdenvNoCC.mkDerivation {
@@ -18,7 +18,7 @@ pkgs.stdenvNoCC.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    # click point: the tip, at 1/8 x 1/24 of the image
+    # Click point: tip, at 1/8 x 1/24 of image
     for size in 24 32 48 64 96; do
       rsvg-convert -w $size -h $size $src -o drop$size.png
       echo "$size $(( (size + 4) / 8 )) $(( (size + 12) / 24 )) drop$size.png" >> drop.conf
@@ -39,7 +39,7 @@ pkgs.stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    # XCursor format: ~/.local/share/icons/hyprland_theme
+    # XCursor: ~/.local/share/icons/hyprland_theme
     mkdir -p $out/share/icons/hyprland_theme/cursors
     printf '%s\n' "[Icon Theme]" "Name=Hyprland Theme" "Comment=Hyprland Logo Cursor Theme" \
       > $out/share/icons/hyprland_theme/index.theme
@@ -47,7 +47,7 @@ pkgs.stdenvNoCC.mkDerivation {
       install -m644 left_ptr $out/share/icons/hyprland_theme/cursors/$name
     done
 
-    # Hyprcursor (native, vector) format: ~/.local/share/icons/hyprcursor_logo
+    # Hyprcursor (native, vector): ~/.local/share/icons/hyprcursor_logo
     install -Dm644 built/theme_hyprcursor_logo/manifest.hl -t $out/share/icons/hyprcursor_logo
     install -Dm644 built/theme_hyprcursor_logo/hyprcursor/* -t $out/share/icons/hyprcursor_logo/hyprcursor
 

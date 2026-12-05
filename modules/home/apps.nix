@@ -6,7 +6,7 @@
 }:
 
 let
-  # App Configs: The intended file from the repo, copied once (only if missing)
+  # App configs: repo file copied ONCE (only if missing)
   seed = src: dst: ''
     if [ ! -e "${dst}" ]; then
       run mkdir -p "$(dirname "${dst}")"
@@ -16,7 +16,7 @@ let
   cfg = config.xdg.configHome;
   data = config.xdg.dataHome;
 
-  # $HOME in the repo file becomes the real home dir
+  # $HOME in repo file -> real home dir
   lutrisSystem = pkgs.writeText "system.yml" (
     builtins.replaceStrings [ "$HOME" ] [ config.home.homeDirectory ] (
       builtins.readFile ../../home/config/lutris/system.yml

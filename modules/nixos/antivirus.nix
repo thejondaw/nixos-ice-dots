@@ -1,4 +1,4 @@
-# ClamAV for manual scans (clamscan <path>); updater keeps signatures fresh, no daemon
+# ClamAV, manual scans (clamscan <path>); signatures auto-updated, no daemon
 { pkgs, ... }:
 
 {

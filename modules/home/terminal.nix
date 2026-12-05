@@ -26,7 +26,7 @@ let
 in
 
 {
-  # Fish: autosuggestions, highlighting and up-arrow history search are built in
+  # Fish: autosuggestions, highlighting, history search built in
   programs.fish = {
     enable = true;
 
@@ -44,7 +44,7 @@ in
           "sponge" # Failed commands (typos) drop out of history
         ];
 
-    # Expand on Space/Enter, so the real command stays in history
+    # Expand on Space/Enter: real command stays in history
     shellAbbrs = {
       tarnow = "tar -acf";
       untar = "tar -zxvf";
@@ -54,8 +54,8 @@ in
       jctl = "journalctl -p 3 -xb";
       tb = "nc termbin.com 9999";
 
-      # NixOS ReBuild/UpDate/CleanUp via nh; app GUI settings go into the repo first
-      rebuild = "sync-settings && nh os switch && hyprctl reload"; # reload: hyprland can read the config before the new files are linked
+      # Rebuild/update/cleanup via nh; GUI settings to repo FIRST
+      rebuild = "sync-settings && nh os switch && hyprctl reload"; # Hyprland may read config before new files are linked
       update = "sync-settings && nh os switch --update";
       cleanup = "nh clean all";
 
@@ -63,7 +63,7 @@ in
       wifi5 = "wifi-band a";
       wifi24 = "wifi-band bg";
       wifiauto = "wifi-band auto";
-      # Immutable flag: nobody, root included, can change or delete the file
+      # Immutable: nobody, root too, can change or delete
       lock = "sudo chattr +i";
       unlock = "sudo chattr -i";
     };
@@ -76,13 +76,13 @@ in
       "l." = "eza -a | grep -e '^\\.'";
       grep = "grep --color=auto";
       history = "builtin history --show-time='%F %T  '";
-      # half speed (delay 8 of 10), rainbow mode cycles all theme terminal colors
+      # Half speed (delay 8/10), rainbow cycles ALL terminal colors
       cmatrix = "cmatrix -u 8 -r -b";
       speedtest = "speedtest --secure";
     };
 
     functions.backup = "cp -- $argv[1] $argv[1].bak";
-    # kitty tab title: running command (if any) and the current folder only, ~ for home
+    # Kitty tab title: running command + current folder, ~ for home
     functions.fish_title = ''
       set -q argv[1]; and echo -n (string sub -l 20 -- $argv[1])" "
       if test "$PWD" = "$HOME"
@@ -102,8 +102,8 @@ in
       set -g __done_min_cmd_duration 10000
       set -g __done_notification_urgency_level low
 
-      # colors by palette index: they follow the noctalia terminal scheme
-      # (brblack is near-black in this palette: only as a background)
+      # Colors by palette index: follow Noctalia terminal scheme
+      # brblack ~ black here: background ONLY
       set -g fish_color_command cyan --bold
       set -g fish_color_keyword magenta --bold
       set -g fish_color_param normal
@@ -151,18 +151,18 @@ in
       name = "Geist Mono Nerd Font Mono";
       size = 14;
     };
-    shellIntegration.mode = "no-rc no-cursor"; # Home-Manager sources it
+    shellIntegration.mode = "no-rc no-cursor"; # Home Manager sources it
     settings = {
       background_opacity = "0.6";
       cursor_shape = "block";
-      cursor_trail = 1; # Built-in trail: Draws only while it fades, no constant redraw
+      cursor_trail = 1; # Built-in trail: draws ONLY while fading
       window_padding_width = 25;
       confirm_os_window_close = 0;
       tab_bar_style = "custom"; # tab_bar.py
       active_tab_font_style = "bold";
       inactive_tab_font_style = "bold";
     };
-    # New Tab/Window opens in the directory of the current one
+    # New tab/window opens in current dir
     keybindings = {
       "ctrl+shift+t" = "new_tab_with_cwd";
       "ctrl+shift+enter" = "new_window_with_cwd";
@@ -185,7 +185,7 @@ in
     };
   };
 
-  # Boxed table without a logo, colors from hypr colors.lua
+  # Arasaka logo + system info
   programs.fastfetch.enable = true;
   xdg.configFile."fastfetch/config.jsonc".source = ../../home/config/fastfetch/config.jsonc;
   xdg.configFile."fastfetch/arasaka.ansi".source = ../../home/config/fastfetch/arasaka.ansi;

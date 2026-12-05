@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  googleFonts = import ../../pkgs/google-fonts.nix { inherit pkgs; }; # exo 2, rajdhani
+  googleFonts = import ../../pkgs/google-fonts.nix { inherit pkgs; }; # Exo 2, Rajdhani
 in
 {
   fonts = {
@@ -13,7 +13,7 @@ in
       nerd-fonts.meslo-lg
       nerd-fonts.geist-mono
       googleFonts
-      # metric-compatible stand-ins for microsoft fonts: arial/times/courier, calibri, cambria, georgia
+      # Metric-compatible MS font stand-ins: Arial/Times/Courier, Calibri, Cambria, Georgia
       liberation_ttf
       carlito
       caladea

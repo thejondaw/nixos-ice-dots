@@ -2,7 +2,7 @@
 
 # NixOS ICE
 
-Hardened NixOS + Hyprland + Noctalia workstation: declarative, secure, ready for development.
+Hardened NixOS + Hyprland + Noctalia workstation, declared in one flake.
 
 [![check](https://github.com/thejondaw/nixos-ice-dots/actions/workflows/check.yml/badge.svg)](https://github.com/thejondaw/nixos-ice-dots/actions/workflows/check.yml)
 ![NixOS](https://img.shields.io/badge/NixOS-26.05-5277C3?logo=nixos&logoColor=white)
@@ -14,156 +14,147 @@ Hardened NixOS + Hyprland + Noctalia workstation: declarative, secure, ready for
 
 </div>
 
-Built and used on a ThinkPad T14 Gen 4 (host `arasaka`); any other machine gets its own folder in `hosts/`.
-The whole system, from kernel to terminal colors, is described in code and rebuilt with one command.
+Host `arasaka` = ThinkPad T14 Gen 4. Other machines: own folder in `hosts/`.
 
-## What's inside
+## Start
 
-- **NixOS**: Linux distro where the system is declared in `.nix` files instead of being configured by hand.
-  Every rebuild is an atomic, reproducible generation; a bad one is rolled back from the boot menu.
-- **Flakes**: entry point of the repo (`flake.nix`). Pins every input (nixpkgs, Hyprland, Home Manager, ...)
-  to exact commits in `flake.lock`, so the same repo always builds the same system.
-- **Home Manager**: same declarative approach for the user side: dotfiles, apps, shell, theme.
-  Runs as a NixOS module, so system and home are built together.
-- **Hyprland**: tiling Wayland compositor. Config is written in Lua (`home/config/hypr`).
-- **Noctalia**: desktop shell (bar, launcher, notifications, lock screen) that also themes
-  kitty, GTK, Qt, btop, browser and others from the wallpaper palette.
-- **Boot splash**: `nixos-chase-glitch` Plymouth theme from [DanielTallon/nix-packages](https://github.com/DanielTallon/nix-packages#plymouth-nixos-chase),
-  NixOS logo with a chasing light and glitch bursts; patched to show systemd's own unlock prompt (PIN or password).
+**1. Install NixOS**: official installer (encrypt the disk) or [disko](https://github.com/nix-community/disko) with `hosts/arasaka/disko.nix` (EFI, encrypted swap, encrypted XFS root).
 
-  <p align="center"><img src="demo/nixos-chase-glitch.gif" width="376" alt="boot splash"></p>
-
-## Security
-
-- **Boot**: Secure Boot with own keys (lanzaboote), LUKS-encrypted root and swap unlocked by TPM + PIN.
-- **Sandboxing**: browser, messengers and torrent client in firejail, confined by AppArmor.
-- **Apps**: hardened settings shipped with their configs: KeePassXC clipboard wipe and no browser bridge,
-  qBittorrent bound to the VPN tunnel, browser telemetry off, HTTPS-only, strict tracking protection.
-- **Devices**: USBGuard blocks every USB device not on the allow list.
-- **Network**: firewall, randomized Wi-Fi MAC, DNS only through Mullvad (tunnel or DNS-over-TLS), never the network's.
-- **Audit**: auditd logs what usually shows a compromise: root commands, kernel modules, process injection,
-  account changes, boot and persistence locations.
-- **Other**: sudo-rs, locked root, ClamAV for manual scans, checks on every commit (gitleaks, nix linters).
-
-Also: hibernation, rootless docker, libvirt, DevOps/security tooling.
-
-## Install
-
-**1. Install NixOS** any way you like: the official installer with your own partitions (disk encryption recommended),
-or [disko](https://github.com/nix-community/disko). `hosts/arasaka/disko.nix` is my layout: EFI, encrypted swap, encrypted XFS root.
-
-**2. Add your machine**: one folder in `hosts/` per machine, the folder name is the hostname.
-`nix develop` opens a shell with everything needed here and later: git, gh, nh, disko, sbctl, linters.
+**2. Add your machine** (folder name = hostname):
 
 ```sh
 nix --extra-experimental-features "nix-command flakes" develop github:thejondaw/nixos-ice-dots
 git clone https://github.com/thejondaw/nixos-ice-dots && cd nixos-ice-dots
 cp -r hosts/arasaka hosts/<hostname>
 cp /etc/nixos/hardware-configuration.nix hosts/<hostname>/
+ssh-keygen -t ed25519   # commits are signed with it
 ```
 
 **3. Edit `hosts/<hostname>/`**:
 
-- `host.nix`: user name, git identity, path of this repo inside your home dir, time zone and locales, features below;
-  commits are signed with `~/.ssh/id_ed25519.pub`: create it (`ssh-keygen -t ed25519`) or `git commit` fails;
-- `default.nix`: your [nixos-hardware](https://github.com/NixOS/nixos-hardware) model instead of the T14,
-  `system.stateVersion` from `/etc/nixos/configuration.nix`, remove `./disko.nix` (and the file) if not using disko;
-- `usbguard.nix`: your devices (`lsusb`), or turn `usbguard` off.
+| File | Set |
+| --- | --- |
+| `host.nix` | User, git identity, repo path, time zone, locales, features |
+| `default.nix` | Your [nixos-hardware](https://github.com/NixOS/nixos-hardware) model, `system.stateVersion` from `/etc/nixos/configuration.nix`; drop `./disko.nix` if unused |
+| `usbguard.nix` | Your devices (`lsusb`), or `usbguard = false` |
 
-**4. Apply** (flakes only see files known to git):
+Features in `host.nix`:
+
+| Option | Does | Before enabling |
+| --- | --- | --- |
+| `secureBoot` | Boot files signed with own keys | Create + enroll keys (below) |
+| `usbguard` | Blocks USB devices not in `usbguard.nix` | List devices, else keyboard may die |
+| `fingerprint` | Goodix reader (T14 Gen 4) | Other readers: other driver |
+| `hibernate` | Lid close: suspend, hibernate after 2 h | Swap >= RAM |
+| `battery` | ThinkPad charge thresholds, `null` = off | ThinkPad only |
+| `audit` | auditd rules + desktop alerts | - |
+| `gpu` | `intel`, `amd`, `nvidia`, `prime` | NVIDIA: RTX 20xx+ |
+
+**4. Apply** (flakes see ONLY git-tracked files):
 
 ```sh
 git add -A
 sudo nixos-rebuild switch --flake .#<hostname> --option accept-flake-config true
-sudo passwd <user>   # new user: no password yet
+sudo passwd <user>
 reboot
 ```
 
-### Features
-
-Switched in `hosts/<hostname>/host.nix`:
-
-| Option        | What it does                                      | Before turning it on                                |
-| ------------- | ------------------------------------------------- | --------------------------------------------------- |
-| `secureBoot`  | Boot files signed with your own keys (lanzaboote) | Create and enroll keys, see below                   |
-| `usbguard`    | Blocks every USB device not in `usbguard.nix`     | List your devices, or the keyboard may stop working |
-| `fingerprint` | Goodix reader of the T14 Gen 4                    | Other readers may need another driver               |
-| `hibernate`   | Suspend, then hibernate after 2 h on lid close    | Swap partition at least the size of RAM             |
-| `battery`     | ThinkPad charge thresholds, `null` = off          | ThinkPad only                                       |
-| `audit`       | auditd rules with desktop alerts                  | Nothing                                             |
-| `gpu`         | Graphics drivers: `intel`, `amd`, `nvidia`        | NVIDIA: RTX 20xx or newer, see `gpu.nix`            |
-
-### Secure Boot and TPM
+**Secure Boot + TPM PIN** (optional):
 
 ```sh
-sudo sbctl create-keys                       # or restore your backup to /var/lib/sbctl
-# set secureBoot = true, rebuild; BIOS: Secure Boot → Reset to Setup Mode
-sudo sbctl verify                            # every boot file signed
-sudo sbctl enroll-keys --microsoft           # reboot, turn Secure Boot on in BIOS
-```
-
-Back up `/var/lib/sbctl` somewhere safe and encrypted: a reinstall needs the same keys.
-With Secure Boot on, LUKS can unlock with a short PIN checked by the TPM (the password stays as a fallback).
-Run it for every LUKS partition (root and swap), or the other one still asks for the password:
-
-```sh
+sudo sbctl create-keys                     # or restore backup to /var/lib/sbctl
+# secureBoot = true, rebuild; BIOS: Secure Boot -> Reset to Setup Mode
+sudo sbctl verify
+sudo sbctl enroll-keys --microsoft         # reboot, Secure Boot on in BIOS
+# EVERY LUKS partition (root + swap):
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 --tpm2-with-pin=yes /dev/<luks partition>
 ```
 
-### Laptop with NVIDIA and a built-in GPU
+Back up `/var/lib/sbctl` (encrypted): reinstall needs the same keys.
 
-Turn on both GPUs in `gpu`, then set `gpu.prime` so NVIDIA stays off until an app asks for it (`nvidia-offload <app>`).
-Bus ids come from `lspci -D | grep -E "VGA|3D"`: `0000:01:00.0` becomes `"PCI:1:0:0"` (hex to decimal, e.g. `0a` = `10`).
+**NVIDIA + built-in GPU**: enable both in `gpu`, set `gpu.prime`. Bus ids: `lspci -D | grep -E "VGA|3D"`, `0000:01:00.0` -> `"PCI:1:0:0"` (hex to decimal).
 
-### Rolling back
+## Commands
 
-Every rebuild is a new generation, the old ones stay. If something breaks, pick an older one in the boot menu,
-or go back to the previous one from a running system:
+| Command | Does |
+| --- | --- |
+| `rebuild` | Noctalia GUI settings -> repo, switch, reload Hyprland |
+| `update` | Same + update flake inputs |
+| `cleanup` | Remove old generations |
+| `sudo nixos-rebuild switch --rollback` | Back to previous generation (or pick one in boot menu) |
+| `system-monitor` | Grafana with metrics and logs; stops on close (also in launcher) |
+| `sudo audit-report [today\|yesterday\|this-week]` | Audit summary |
+| `sudo dns-portal on\|off` | Network DNS for wifi login pages |
+| `wifi5` / `wifi24` / `wifiauto` | Pin wifi band |
+| `lock` / `unlock <file>` | Immutable flag |
+| `nometa <files>` | Strip EXIF before sending |
+
+## URLs
+
+| URL | What |
+| --- | --- |
+| `http://127.0.0.1:3000` | Grafana: Overview, Journal, Audit, Details (ONLY while System Monitor is open) |
+
+## Map
+
+```
+flake.nix               inputs, hosts, checks, dev shell
+hosts/<name>/           machine: features, hardware, disks, USB list
+modules/nixos/          system services and hardening
+modules/home/           Home Manager: desktop, shell, apps
+pkgs/                   own packages: cursor, fonts
+home/config/            app configs (as in ~/.config)
+home/config/grafana/    System Monitor dashboards
+home/noctalia-plugins/  RSS feeds, slant bar block
+home/stickers/          animated HUD panels
+home/wallpapers/        default wallpaper
+.githooks/              pre-commit checks
+```
+
+## Tools
+
+| Tool | Role | Driven by |
+| --- | --- | --- |
+| NixOS + flakes | Whole system, pinned inputs | `flake.nix`, `flake.lock` |
+| Home Manager | User side: dotfiles, apps, theme | `modules/home/` |
+| Hyprland | Tiling Wayland compositor | `home/config/hypr/` (Lua) |
+| Noctalia | Bar, launcher, lock screen, theming | `home/config/noctalia/` |
+| lanzaboote + TPM | Secure Boot, LUKS unlock by PIN | `boot.nix`, `secureBoot` |
+| firejail + AppArmor | Sandbox browser, messengers, torrents | `sandbox.nix`, `zen.nix` |
+| USBGuard | USB allow list | `hosts/<name>/usbguard.nix` |
+| Mullvad + resolved | VPN, DNS ONLY via Mullvad | `networking.nix`, `dns.nix` |
+| auditd | Root commands, modules, injection, persistence | `audit.nix` |
+| Grafana, Prometheus, Loki | On-demand System Monitor | `monitoring.nix`, `home/config/grafana/` |
+| Docker (rootless), libvirt | Containers, VMs | `modules/nixos/dev.nix` |
+| ClamAV | Manual scans | `antivirus.nix` |
+| Plymouth | Boot splash, LUKS prompt | `boot.nix` |
+
+<p align="center"><img src="demo/nixos-chase-glitch.gif" width="376" alt="boot splash"></p>
+
+## Workflow
 
 ```sh
-sudo nixos-rebuild switch --rollback
+nix develop                           # git, linters, gitleaks
+git config core.hooksPath .githooks   # ONCE: format, lint, secrets before commit
+nix flake check                       # linters + full build of EVERY host
 ```
 
-### Working on the repo
+App configs in `home/config/`:
 
-```sh
-nix develop                              # git, linters, gitleaks
-git config core.hooksPath .githooks      # once: format, lint and secret checks before every commit
-nix flake check                          # everything: linters and a full build of every host
-```
+| Kind | Behavior |
+| --- | --- |
+| Most apps | Copied ONCE if missing, then app owns it |
+| Hyprland, kitty, fastfetch, Noctalia palette | Linked read-only, edit in repo |
+| Noctalia settings | `rebuild` copies GUI changes back to repo |
 
-## Layout
+## Credits
 
-```
-flake.nix          inputs, one system per hosts/ folder, checks
-hosts/<name>/      one machine: host.nix (user, features), hardware, disk layout, usb allow list
-modules/nixos/     system: boot, hardware, power, tuning, networking, dns, desktop, security, sandbox, zen, audit, dev, ...
-modules/home/      Home Manager: hyprland, noctalia, theme, terminal, zed, git, dev, privacy, apps
-pkgs/              own packages: hyprland cursor, google fonts (exo 2, rajdhani)
-home/config/       app configs, folders named as in ~/.config (lutris: ~/.local/share)
-home/wallpapers/   default wallpaper
-home/stickers/     animated HUD panels for Noctalia desktop stickers
-home/noctalia-plugins/  own Noctalia plugins (RSS feeds with a cut-corner frame)
-```
-
-## App configs
-
-Files in `home/config/` are a backup of settings made once in each app's GUI.
-On a fresh system they are copied in place once (only if missing), then the app owns them.
-Hyprland, kitty, fastfetch and Noctalia's palette are linked read-only instead: they are edited in the repo.
-Noctalia is the exception that flows back: `rebuild` first copies its GUI settings into the repo.
-
-## Acknowledgements
-
-Built on the work of these projects:
-
-- [NixOS / nixpkgs](https://github.com/NixOS/nixpkgs) and [Home Manager](https://github.com/nix-community/home-manager)
-- [Hyprland](https://github.com/hyprwm/Hyprland): compositor
-- [Noctalia](https://github.com/noctalia-dev/noctalia) and [luciole](https://github.com/noctalia-dev/luciole): desktop shell, theming, file picker
-- [nixos-hardware](https://github.com/NixOS/nixos-hardware): hardware profiles
-- [lanzaboote](https://github.com/nix-community/lanzaboote): Secure Boot
-- [disko](https://github.com/nix-community/disko): declarative disk layout
-- [zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake): Zen Browser package
-- [cdmorozov/kiroshi-shell](https://github.com/cdmorozov/kiroshi-shell): Arasaka logo in fastfetch, HUD panels for stickers
-- [pmason314/rss-feeds](https://github.com/noctalia-dev/community-plugins): RSS widget, forked in `home/noctalia-plugins`
+- [NixOS / nixpkgs](https://github.com/NixOS/nixpkgs), [Home Manager](https://github.com/nix-community/home-manager)
+- [Hyprland](https://github.com/hyprwm/Hyprland)
+- [Noctalia](https://github.com/noctalia-dev/noctalia), [luciole](https://github.com/noctalia-dev/luciole)
+- [nixos-hardware](https://github.com/NixOS/nixos-hardware), [lanzaboote](https://github.com/nix-community/lanzaboote), [disko](https://github.com/nix-community/disko)
+- [zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake)
+- [cdmorozov/kiroshi-shell](https://github.com/cdmorozov/kiroshi-shell): Arasaka logo, HUD panels
+- [pmason314/rss-feeds](https://github.com/noctalia-dev/community-plugins): RSS widget (forked)
+- [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards): Node Exporter Full
 - [DanielTallon/nix-packages](https://github.com/DanielTallon/nix-packages): `nixos-chase-glitch` boot splash

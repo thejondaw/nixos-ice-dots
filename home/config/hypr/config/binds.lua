@@ -2,14 +2,12 @@ local mainMod = "SUPER"
 local noctCall = "noctalia msg "
 local launchPrefix = "uwsm app -- "
 
--- Digits are bound by keycode so they work on any layout (1-9 = 10-18, 0 = 19)
+-- Digits by keycode: work on ANY layout (1-9 = 10-18, 0 = 19)
 local function digitCode(d)
     return "code:" .. (d == 0 and 19 or (9 + d))
 end
 
----------------------------
----- WINDOW MANAGEMENT ----
----------------------------
+-- == WINDOW MANAGEMENT ==
 
 -- Window manipulation
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprctl kill"))
@@ -74,9 +72,7 @@ hl.bind(mainMod .. " + code:82", function() zoomfunction(-0.3) end, { repeating 
 hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating = true })
 
 
-------------------
----- LAUNCHER ----
-------------------
+-- == LAUNCHER ==
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
@@ -92,9 +88,7 @@ hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launch
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(noctCall .. "session lock"))
 hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
 
----------------------------
----- HARDWARE CONTROLS ----
----------------------------
+-- == HARDWARE ==
 
 -- Audio
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(noctCall .. "volume-up"), { locked = true, repeating = true })
@@ -112,9 +106,7 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(noctCall .. "media previous"), { locked
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(noctCall .. "brightness-up"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"), { locked = true, repeating = true })
 
--------------------
----- UTILITIES ----
--------------------
+-- == UTILITIES ==
 
 -- Screen Capture
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
@@ -130,9 +122,7 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard")
 -- Notifications
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))
 
--------------------------------
----- WORKSPACES & MONITORS ----
--------------------------------
+-- == WORKSPACES & MONITORS ==
 
 -- Send window to workspace 1-10 and go there with it
 for i = 1, NUM_WPM do
@@ -140,13 +130,12 @@ for i = 1, NUM_WPM do
     hl.bind(mainMod .. " + " .. digitCode(key), hl.dsp.window.move({ workspace = tostring(i) }))
 end
 
--- Focus on workspace number
--- Absolute
+-- Focus workspace: absolute
 for i = 1, NUM_WPM do
     local key = i % 10
     hl.bind(mainMod .. " + ALT + " .. digitCode(key), hl.dsp.focus({ workspace = i }))
 end
--- Relative
+-- Focus workspace: relative
 for i = 1, NUM_WPM do
     local key = i % 10
     hl.bind(mainMod .. " + CONTROL + " .. digitCode(key), hl.dsp.focus({ workspace = "m~" .. i }))
@@ -166,4 +155,3 @@ hl.bind(mainMod .. " + CONTROL + mouse_down", hl.dsp.focus({ workspace = "m+1" }
 
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }))
--- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special())

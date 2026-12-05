@@ -1,4 +1,4 @@
-# graphics drivers, switched by `gpu` in host.nix
+# GPU drivers, switched by `gpu` in host.nix
 {
   host,
   inputs,
@@ -17,7 +17,7 @@ in
     ++ lib.optional gpu.nvidia hw.common-gpu-nvidia-nonprime;
 
   config = lib.mkMerge [
-    # video decoding: the integrated GPU first, it uses less power
+    # Video decode: integrated GPU FIRST (less power)
     (lib.mkIf (gpu.intel || gpu.amd || gpu.nvidia) {
       environment.sessionVariables.LIBVA_DRIVER_NAME =
         if gpu.intel then
@@ -28,10 +28,10 @@ in
           "nvidia";
     })
 
-    # open kernel module: GeForce RTX 20xx (Turing) and newer; older cards need false
+    # Open kernel module: RTX 20xx (Turing)+; older cards need false
     (lib.mkIf gpu.nvidia { hardware.nvidia.open = lib.mkDefault true; })
 
-    # PRIME offload: the built-in GPU draws the desktop, NVIDIA powers off when idle
+    # PRIME offload: iGPU draws desktop, NVIDIA off when idle
     (lib.mkIf (gpu.prime != null) {
       assertions = [
         {

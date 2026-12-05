@@ -20,6 +20,7 @@
     ./zen.nix
     ./antivirus.nix
     ./audit.nix
+    ./monitoring.nix
     ./dev.nix
   ];
 }

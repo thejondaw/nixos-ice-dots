@@ -35,6 +35,7 @@ radius_top_left = 0
 radius_top_right = 0
 scale = 1.25
 start = [
+    "block",
     "notifications",
     "spacer_1",
     "temp",
@@ -370,6 +371,17 @@ interactive = false
 text = "∙"
 type = "text"
 
+[widget.block]
+capsule = false
+fill = "hover"
+font_family = "Rajdhani SemiBold"
+foreground = "on_secondary"
+padding = 8
+stripe_color = "secondary"
+stripe_width = 6
+stripes = 3
+type = "thejondaw/slant-block:block"
+
 [calendar]
 enabled = true
 
@@ -568,6 +580,7 @@ warning_threshold = 20
 [plugins]
 enabled = [
     "thejondaw/rss-feeds",
+    "thejondaw/slant-block",
 ]
 source = [
     { name = "ice", kind = "path", location = "~/.local/share/noctalia-plugins", enabled = true },
