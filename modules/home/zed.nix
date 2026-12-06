@@ -21,11 +21,11 @@
         light = "Catppuccin Mocha";
         dark = "Catppuccin Mocha";
       };
-      ui_font_family = "GeistMono Nerd Font Mono";
+      ui_font_family = "MesloLGM Nerd Font Mono";
       ui_font_weight = 600;
       ui_font_size = 18;
-      buffer_font_family = "GeistMono Nerd Font Mono";
-      buffer_font_fallbacks = [ "GeistMono Nerd Font Mono" ];
+      buffer_font_family = "MesloLGM Nerd Font Mono";
+      buffer_font_fallbacks = [ "MesloLGM Nerd Font Mono" ];
       buffer_font_features.calt = true; # Ligatures
       buffer_font_size = 16;
       buffer_line_height = "comfortable";
@@ -84,7 +84,7 @@
       show_edit_predictions = false;
 
       terminal = {
-        font_family = "GeistMono Nerd Font Mono";
+        font_family = "MesloLGM Nerd Font Mono";
         cursor_shape = "bar";
         blinking = "on";
       };

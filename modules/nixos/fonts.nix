@@ -5,26 +5,24 @@ let
 in
 {
   fonts = {
+    enableDefaultPackages = false; # Default set: duplicates + CJK, unifont, freefont, gyre
+
     packages = with pkgs; [
       noto-fonts
-      noto-fonts-cjk-sans
       noto-fonts-color-emoji
-      nerd-fonts.jetbrains-mono
       nerd-fonts.meslo-lg
-      nerd-fonts.geist-mono
       googleFonts
-      # Metric-compatible MS font stand-ins: Arial/Times/Courier, Calibri, Cambria, Georgia
+      # Metric-compatible MS font stand-ins: Arial/Times/Courier, Calibri
       liberation_ttf
       carlito
-      caladea
-      gelasio
+      dejavu_fonts # Fallback for Java, Xwayland apps
     ];
 
     fontconfig = {
       defaultFonts = {
-        sansSerif = [ "Geist Mono Nerd Font" ];
-        serif = [ "Geist Mono Nerd Font" ];
-        monospace = [ "Geist Mono Nerd Font Mono" ];
+        sansSerif = [ "Exo 2" ];
+        serif = [ "Exo 2" ];
+        monospace = [ "MesloLGM Nerd Font Mono" ];
         emoji = [ "Noto Color Emoji" ];
       };
       subpixel.rgba = "rgb";

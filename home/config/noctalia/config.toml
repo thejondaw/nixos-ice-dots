@@ -1,6 +1,6 @@
 [accessibility]
 ui_scale = 1.0
-font_scale = 0.85
+font_scale = 1.0
 
 [bar]
 order = [
@@ -26,7 +26,6 @@ end = [
     "input_volume",
     "spacer_1",
     "keyboard_layout",
-    "block_2",
 ]
 margin_edge = 8
 margin_ends = 8
@@ -36,7 +35,6 @@ radius_top_left = 0
 radius_top_right = 0
 scale = 1.25
 start = [
-    "block",
     "notifications",
     "spacer_1",
     "temp",
@@ -103,7 +101,7 @@ launch_apps_as_systemd_services = true
 polkit_agent = true
 settings_show_advanced = true
 external_ip_enabled = true
-font_family = "GeistMono Nerd Font"
+font_family = "Exo 2"
 lang = "en"
 telemetry_enabled = false
 circular_avatar = false
@@ -375,19 +373,19 @@ type = "text"
 [widget.block]
 capsule = false
 fill = "hover"
-font_family = "Rajdhani SemiBold"
+font_family = ""
 foreground = "on_secondary"
 padding = 8
 stripe_color = "secondary"
 stripe_width = 6
 stripes = 2
 type = "thejondaw/slant-block:block"
-enabled = false
+enabled = true
 
 [widget.block_2]
 enabled = false
 fill = "hover"
-font_family = "GeistMono Nerd Font"
+font_family = ""
 foreground = "on_primary"
 slant = "left"
 stripe_color = "secondary"
@@ -602,18 +600,18 @@ position = "top_center"
 
 [plugin_settings."thejondaw/rss-feeds"]
 feed_1 = "https://news.google.com/rss/search?q=Schaumburg+OR+%22Hoffman+Estates%22+OR+Roselle+OR+%22Hanover+Park%22+police&hl=en-US&gl=US&ceid=US:en"
-feed_2 = "https://feeds.npr.org/1014/rss.xml"
+feed_2 = "https://feeds.feedburner.com/TheHackersNews"
 feed_3 = ""
 title_1 = "CPD"
-title_2 = "NPR Politics"
+title_2 = "NET Watch"
 title_3 = ""
 background_color = "on_primary"
 border_color_1 = "error"
 border_color_2 = "error_container"
 font_family = "Rajdhani SemiBold"
-height = 750
+height = 725
 news_color = "hover"
-news_font_size = 22
+news_font_size = 18
 title_color = "primary"
-title_font_size = 26
+title_font_size = 20
 width = 400

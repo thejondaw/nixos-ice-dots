@@ -60,6 +60,7 @@
 
     # Cloud
     awscli2
+    azure-cli
 
     # Utilities
     yq-go

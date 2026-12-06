@@ -28,6 +28,8 @@ in
         "--whitelist=${home}/.cache/noctalia/zen-browser"
         "--read-only=${home}/.cache/noctalia/zen-browser"
         "--dbus-user.talk=org.freedesktop.portal.Desktop"
+        # tg:// and other app links via portal, sandbox sees NO handlers
+        "--env=GIO_USE_PORTALS=1"
       ];
     };
   };

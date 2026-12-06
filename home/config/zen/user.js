@@ -1,6 +1,8 @@
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
 user_pref("widget.use-xdg-desktop-portal.mime-handler", 1);
 user_pref("widget.use-xdg-desktop-portal.open-uri", 1);
+// tg:// links: hand out, NOT "unknown protocol"
+user_pref("network.protocol-handler.external.tg", true);
 user_pref("devtools.chrome.enabled", true);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 

@@ -148,7 +148,7 @@ in
   programs.kitty = {
     enable = true;
     font = {
-      name = "GeistMono Nerd Font Mono";
+      name = "MesloLGM Nerd Font Mono";
       size = 14;
     };
     shellIntegration.mode = "no-rc no-cursor"; # Home Manager sources it

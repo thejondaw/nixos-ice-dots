@@ -51,6 +51,7 @@ in
     obsidian
     mediawriter
     onlyoffice-desktopeditors
+    chromium # Opens local files: Zen is firejailed
 
     # Gaming
     lutris
