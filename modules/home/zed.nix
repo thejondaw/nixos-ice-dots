@@ -29,6 +29,7 @@
       buffer_font_features.calt = true; # Ligatures
       buffer_font_size = 16;
       buffer_line_height = "comfortable";
+      gutter.min_line_number_digits = 1; # Default reserves 4 digits
       agent_ui_font_size = 20;
       markdown_preview.font_size = 18;
 
