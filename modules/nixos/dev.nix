@@ -6,6 +6,7 @@
     enable = true;
     setSocketVariable = true; # DOCKER_HOST -> your daemon
   };
+  boot.kernel.sysctl."net.core.wmem_default" = 4194304; # Rootless network: bigger send buffer
 
   systemd.services."user@".serviceConfig.Delegate = "cpu cpuset io memory pids";
   boot.kernelModules = [
