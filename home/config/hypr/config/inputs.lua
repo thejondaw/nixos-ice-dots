@@ -25,6 +25,6 @@ local function kittyTab(key)
         end
     end
 end
-hl.gesture({ fingers = 4, direction = "left", action = kittyTab("Left") })
-hl.gesture({ fingers = 4, direction = "right", action = kittyTab("Right") })
+hl.gesture({ fingers = 4, direction = "left", action = kittyTab("Right") })
+hl.gesture({ fingers = 4, direction = "right", action = kittyTab("Left") })
 
