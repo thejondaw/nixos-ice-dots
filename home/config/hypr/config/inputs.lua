@@ -16,3 +16,15 @@ hl.config({
 -- Three-finger horizontal swipe switches workspaces
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
+-- Four-finger swipe: kitty tab on that side, ONLY when kitty is focused
+local function kittyTab(key)
+    return function()
+        local w = hl.get_active_window()
+        if w and w.class == "kitty" then
+            hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = key, window = "address:" .. w.address }))
+        end
+    end
+end
+hl.gesture({ fingers = 4, direction = "left", action = kittyTab("Left") })
+hl.gesture({ fingers = 4, direction = "right", action = kittyTab("Right") })
+
