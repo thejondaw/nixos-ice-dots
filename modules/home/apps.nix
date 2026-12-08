@@ -44,6 +44,7 @@ in
     haruna
     pavucontrol
     nwg-look
+    glib # gio: Electron apps (Obsidian) move files to trash with it
 
     # Personal
     keepassxc
