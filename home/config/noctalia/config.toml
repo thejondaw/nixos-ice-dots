@@ -198,7 +198,6 @@ community_ids = [
     "claude-code",
     "zen-browser",
     "discord",
-    "obsidian",
     "zed",
     "steam",
 ]
