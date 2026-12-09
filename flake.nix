@@ -128,6 +128,18 @@
         format = lint "format" "${pkgs.nixfmt}/bin/nixfmt --check $(find . -name '*.nix')";
         deadnix = lint "deadnix" "${pkgs.deadnix}/bin/deadnix --fail --exclude ${generated} -- .";
         statix = lint "statix" "${pkgs.statix}/bin/statix check .";
+        shell = lint "shell" "${pkgs.shellcheck}/bin/shellcheck .githooks/*";
+        # Syntax ONLY: config shares globals across files, linters flag them all
+        lua = lint "lua" ''
+          for f in $(find . -name '*.lua'); do ${pkgs.lua5_4}/bin/luac -p "$f"; done
+          for f in $(find . -name '*.luau'); do ${pkgs.luau}/bin/luau-compile --null "$f" > /dev/null; done
+        '';
+        toml = lint "toml" "${pkgs.taplo}/bin/taplo lint --no-schema $(find . -name '*.toml')";
+        json = lint "json" "for f in $(find . -name '*.json'); do ${pkgs.jq}/bin/jq empty \"$f\"; done";
+        actions = lint "actions" ''
+          ${pkgs.actionlint}/bin/actionlint .github/workflows/*.yml
+          ${pkgs.zizmor}/bin/zizmor --offline .github
+        '';
 
         # Same machine with ALL features off must build too
         minimal =

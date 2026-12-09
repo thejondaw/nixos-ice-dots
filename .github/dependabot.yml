@@ -1,0 +1,11 @@
+# Bumps pinned action SHAs; flake inputs: workflows/update.yml
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    cooldown:
+      default-days: 7 # Fresh releases wait a week: hijacked tags get caught first

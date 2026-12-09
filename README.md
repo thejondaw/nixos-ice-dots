@@ -109,6 +109,7 @@ home/noctalia-plugins/  RSS feeds, slant bar block
 home/stickers/          animated HUD panels
 home/wallpapers/        default wallpaper
 .githooks/              pre-commit checks
+.github/                CI, weekly flake.lock PR, Dependabot
 ```
 
 ## Tools
@@ -128,6 +129,7 @@ home/wallpapers/        default wallpaper
 | Docker (rootless), libvirt | Containers, VMs | `modules/nixos/dev.nix` |
 | ClamAV | Manual scans | `antivirus.nix` |
 | Plymouth | Boot splash, LUKS prompt | `boot.nix` |
+| GitHub Actions | Lint, secret scan, eval of EVERY host; weekly `flake.lock` PR | `.github/`, `checks` in `flake.nix` |
 
 <p align="center"><img src="demo/nixos-chase-glitch.gif" width="376" alt="boot splash"></p>
 
@@ -137,6 +139,7 @@ home/wallpapers/        default wallpaper
 nix develop                           # git, linters, gitleaks
 git config core.hooksPath .githooks   # ONCE: format, lint, secrets before commit
 nix flake check                       # linters + full build of EVERY host
+nix flake check --no-build            # eval EVERY host, ~2 min (CI: + linters)
 ```
 
 App configs in `home/config/`:

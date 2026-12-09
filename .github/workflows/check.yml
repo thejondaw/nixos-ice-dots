@@ -1,19 +1,33 @@
-# lint and secret scan only: nothing is built or deployed
+# Lint, secret scan, eval of EVERY host; nothing is built or deployed
 name: check
 
 on:
   push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # gitleaks scans the whole history
-      - uses: cachix/install-nix-action@v31
-      - name: Nix linters
-        run: nix build --no-link .#checks.x86_64-linux.{format,deadnix,statix}
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Linters
+        run: nix build --no-link .#checks.x86_64-linux.{format,deadnix,statix,shell,lua,toml,json,actions}
       - name: Secrets
         run: nix run nixpkgs#gitleaks -- git --redact --no-banner
+      # Options, imports, module conflicts; full build ~1h on free runner
+      - name: Eval hosts
+        run: nix flake check --no-build
