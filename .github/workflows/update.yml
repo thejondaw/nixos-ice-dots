@@ -23,7 +23,7 @@ jobs:
       - name: Update and eval
         run: |
           nix flake update
-          nix flake check --no-build
+          nix flake check --no-build --option allow-import-from-derivation false
       - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
         with:
           pr-title: "chore(flake): Update inputs"

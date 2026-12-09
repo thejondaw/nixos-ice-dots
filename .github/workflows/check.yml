@@ -30,4 +30,4 @@ jobs:
         run: nix run nixpkgs#gitleaks -- git --redact --no-banner
       # Options, imports, module conflicts; full build ~1h on free runner
       - name: Eval hosts
-        run: nix flake check --no-build
+        run: nix flake check --no-build --option allow-import-from-derivation false

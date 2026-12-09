@@ -52,7 +52,7 @@
     enable = true;
     killUnconfinedConfinables = true;
     # AppArmor alone loads no profiles: this one confines EVERY firejail sandbox
-    policies.firejail-default.profile = builtins.readFile "${pkgs.firejail}/etc/apparmor.d/firejail-default";
+    policies.firejail-default.path = "${pkgs.firejail}/etc/apparmor.d/firejail-default"; # Path, NOT readFile: no build during eval
     # Profile allows exec ONLY from /usr, /bin, /opt: add nix store
     includes."local/firejail-default" = "/{,run/firejail/mnt/oroot/}nix/store/** ix,";
     packages = with pkgs; [
