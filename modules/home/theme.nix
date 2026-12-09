@@ -6,12 +6,24 @@
 }:
 
 let
-  hyprlandCursor = import ../../pkgs/hyprland-cursor.nix { inherit pkgs; };
+  cursors = {
+    hyprland = {
+      package = import ../../pkgs/hyprland-cursor.nix { inherit pkgs; };
+      xcursor = "hyprland_theme";
+      hyprcursor = "hyprcursor_logo";
+    };
+    cyber = {
+      package = import ../../pkgs/cyber-cursor.nix { inherit pkgs; };
+      xcursor = "cyber_2077";
+      hyprcursor = "cyber_2077_hc";
+    };
+  };
+  cursor = cursors.hyprland; # Cyberpunk 2077 set: cursors.cyber
 in
 {
   home.pointerCursor = {
-    name = "hyprland_theme";
-    package = hyprlandCursor;
+    name = cursor.xcursor;
+    inherit (cursor) package;
     size = 24;
     gtk.enable = true;
     x11.enable = true;
@@ -44,16 +56,16 @@ in
     color-scheme = "prefer-dark";
     gtk-theme = "adw-gtk3-dark";
     icon-theme = "WhiteSur-dark";
-    cursor-theme = "hyprland_theme";
+    cursor-theme = cursor.xcursor;
     font-name = "Exo 2 14";
   };
 
   # Session env (merged into uwsm/env from hyprland.nix)
   xdg.configFile."uwsm/env".text = ''
     export QT_QPA_PLATFORMTHEME="qt6ct"
-    export HYPRCURSOR_THEME="hyprcursor_logo"
+    export HYPRCURSOR_THEME="${cursor.hyprcursor}"
     export HYPRCURSOR_SIZE=24
-    export XCURSOR_THEME="hyprland_theme"
+    export XCURSOR_THEME="${cursor.xcursor}"
     export XCURSOR_SIZE=24
   '';
 

@@ -1,0 +1,19 @@
+# shape  hotspot x y (of 32)  X cursor names
+arrow 1 9 left_ptr default arrow top_left_arrow context-menu copy alias dnd-copy dnd-link text xterm ibeam vertical-text
+help 1 9 help question_arrow whats_this left_ptr_help dnd-ask 5c6cd98b3f3ebcb1f9c7f1c204630408 d9ce0ab605698f320427677b458ad60b
+wait 1 9 progress left_ptr_watch half-busy 00000000000000020006000e7e9ffc3f 08e8e1c95fe2fc01f976f1e063a24ccd 3ecb610c1bf2410f44200f48c40d3599
+busy 16 16 wait watch 0426c94ea35c87780ff01dc239897213
+cross 16 16 crosshair cross tcross cross_reverse diamond_cross cell plus
+# Text beam OFF: arrow over text too (Zed has NO pointer option)
+# beam 17 15 text xterm ibeam vertical-text
+pen 9 22 pencil draft
+no 16 16 not-allowed no-drop forbidden circle crossed_circle dnd-no-drop 03b6e0fcb3499374a867c041f52298f0
+size4 15 17 ns-resize size_ver sb_v_double_arrow v_double_arrow double_arrow n-resize s-resize row-resize top_side bottom_side 00008160000006810000408080010102
+size3 15 17 ew-resize size_hor sb_h_double_arrow h_double_arrow e-resize w-resize col-resize left_side right_side 028006030e0e7ebffc7f7070c0600140 14fef782d02440884392942c11205230
+size2 15 17 nwse-resize size_fdiag bd_double_arrow nw-resize se-resize top_left_corner bottom_right_corner c7088f0f3e6c8088236ef8e1e3e70000
+size1 15 17 nesw-resize size_bdiag fd_double_arrow ne-resize sw-resize top_right_corner bottom_left_corner fcf1c3c7cd4491d801f1e1c78f100000
+move 15 17 move fleur size_all all-scroll dnd-move 4498f0e0c1937ffe01fd06f973665830 9081237383d90e509aa00f00170e968f
+up 15 7 up-arrow up_arrow center_ptr sb_up_arrow
+link 6 5 pointer hand1 hand2 hand pointing_hand grab openhand grabbing closedhand dnd-none e29285e634086352946a0e7090d73106 9d800788f1b08800ae810202380a0822
+pin 6 5 pin
+person 6 5 person
