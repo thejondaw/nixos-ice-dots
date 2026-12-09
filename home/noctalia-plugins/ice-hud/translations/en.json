@@ -1,0 +1,10 @@
+{
+  "settings": {
+    "width": {
+      "label": "Panel width"
+    },
+    "font_size": {
+      "label": "Font size"
+    }
+  }
+}

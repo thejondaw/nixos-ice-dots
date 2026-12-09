@@ -1,0 +1,43 @@
+id           = "thejondaw/ice-hud"
+name         = "ICE HUD"
+version      = "1.0.0"
+author       = "thejondaw"
+license      = "MIT"
+icon         = "shield"
+description  = "Live HUD panels in the look of the sticker GIFs: ICE.MONITOR, DAEMON.LOG, NET.TRACE."
+plugin_api   = 52
+tags         = ["desktop", "system"]
+dependencies = ["journalctl", "mullvad", "nmcli"]
+
+[[setting]]
+key       = "width"
+type      = "int"
+label_key = "settings.width.label"
+default   = 340
+min       = 240
+max       = 900
+
+[[setting]]
+key       = "font_size"
+type      = "int"
+label_key = "settings.font_size.label"
+default   = 11
+min       = 8
+max       = 24
+
+[[desktop_widget]]
+id    = "ice-monitor"
+entry = "ice-monitor.luau"
+
+[[desktop_widget]]
+id    = "daemon-log"
+entry = "daemon-log.luau"
+
+[[desktop_widget]]
+id    = "net-trace"
+entry = "net-trace.luau"
+
+# Keeps the graph history while the desktop widget is torn down
+[[service]]
+id    = "net-history"
+entry = "net-history.luau"
