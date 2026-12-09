@@ -23,7 +23,7 @@ jobs:
       - name: Update and eval
         run: |
           nix flake update
-          nix flake check --no-build --option allow-import-from-derivation false
+          nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)' > /dev/null
       - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
         with:
           pr-title: "chore(flake): Update inputs"

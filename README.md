@@ -139,7 +139,7 @@ home/wallpapers/        default wallpaper
 nix develop                           # git, linters, gitleaks
 git config core.hooksPath .githooks   # ONCE: format, lint, secrets before commit
 nix flake check                       # linters + full build of EVERY host
-nix flake check --no-build --option allow-import-from-derivation false   # as CI: eval EVERY host
+nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'   # as CI: eval EVERY host
 ```
 
 App configs in `home/config/`:

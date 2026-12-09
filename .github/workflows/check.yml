@@ -29,5 +29,7 @@ jobs:
       - name: Secrets
         run: nix run nixpkgs#gitleaks -- git --redact --no-banner
       # Options, imports, module conflicts; full build ~1h on free runner
+      # NOT flake check --no-build: Hyprland flake reads files at eval (IFD)
       - name: Eval hosts
-        run: nix flake check --no-build --option allow-import-from-derivation false
+        run: |
+          nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)' > /dev/null
