@@ -40,7 +40,8 @@ in
     description = "Generate Noctalia Greeter appearance config";
     after = [ "systemd-tmpfiles-setup.service" ];
     before = [ "greetd.service" ];
-    requiredBy = [ "greetd.service" ];
+    # Wanted, NOT required: switch restarts this unit, Requires= would stop greetd and kill the session
+    wantedBy = [ "greetd.service" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
