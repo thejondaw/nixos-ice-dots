@@ -12,31 +12,21 @@
     "color": { "keys": "38;2;0;200;215", "output": "38;2;255;96;88" }
   },
   "modules": [
-    { "type": "title", "format": "{#38;2;196;168;46}{user-name}{#38;2;182;177;177}@{#38;2;255;96;88}{host-name}" },
-    { "type": "custom", "format": "{#38;2;85;87;105}----------------" },
-    { "type": "os", "key": "OS" },
-    { "type": "kernel", "key": "Kernel" },
-    { "type": "uptime", "key": "Uptime" },
-    { "type": "disk", "key": "OS Age", "folders": "/", "format": "{create-time:10} [{days} days]" },
-    { "type": "datetime", "key": "Fetched", "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} {timezone-name}" },
-    "break",
+    { "type": "host", "key": "Model", "format": "{vendor} {family}" },
+    { "type": "bios", "key": "BIOS", "format": "{version}" },
     { "type": "cpu", "key": "CPU", "format": "{name} @ {freq-max}" },
     { "type": "gpu", "key": "GPU" },
-    { "type": "memory", "key": "RAM" },
-    { "type": "disk", "key": "Disk", "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}" },
-    { "type": "battery", "key": "Battery" },
-    "break",
-    { "type": "command", "key": "Desktop", "text": "noctalia --version", "format": "Noctalia {~10,15}" },
-    { "type": "wm", "key": "Session" },
+    // RAM type from udev (DMI table is root-only)
+    { "type": "command", "key": "RAM", "text": "free -b | awk '/Mem:/ { u = $2 - $7; printf \"%.2f GiB / %.2f GiB (%.0f%%)\", u / 2^30, $2 / 2^30, u * 100 / $2 }'; udevadm info -q property /sys/devices/virtual/dmi/id | awk -F= '/^MEMORY_DEVICE_0_TYPE=/ { t = $2 } /^MEMORY_DEVICE_0_CONFIGURED_SPEED_MTS=/ { s = $2 } END { if (t) printf \" - %s %s MT/s\", t, s }'" },
+    // Internal drives ONLY (physicaldisk also lists LUKS, zram)
+    { "type": "command", "key": "SSD", "text": "lsblk -d -n -b -o TRAN,SIZE,MODEL | awk '$1 ~ /^(nvme|sata)$/ { t = $1 == \"nvme\" ? \"NVMe\" : \"SATA\"; z = $2; $1 = $2 = \"\"; sub(/^ +/, \"\"); printf \"%s%s - %.2f TiB [%s]\", n++ ? \", \" : \"\", $0, z / 2^40, t }'" },
     { "type": "display", "key": "Display", "compactType": "original-with-refresh-rate" },
-    { "type": "gpu", "key": "G-Driver", "format": "{driver}" },
-    { "type": "font", "key": "Interface" },
     "break",
-    { "type": "shell", "key": "Shell" },
-    { "type": "terminal", "key": "Terminal" },
-    { "type": "terminalfont", "key": "Term Font" },
-    { "type": "packages", "key": "Packages" },
-    { "type": "command", "key": "Editor", "text": "zeditor --version | cut -d' ' -f2", "format": "zed {}" },
-    { "type": "command", "key": "Git", "text": "git version", "format": "git {~12}" }
+    { "type": "os", "key": "OS" },
+    { "type": "kernel", "key": "Kernel" },
+    { "type": "bootmgr", "key": "Boot", "format": "{name} ({firmware-name})" },
+    { "type": "disk", "key": "Disk", "format": "{size-used} / {size-total} ({size-percentage}) - {filesystem}" },
+    { "type": "wm", "key": "DE" },
+    { "type": "packages", "key": "Packages" }
   ]
 }

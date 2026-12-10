@@ -156,6 +156,7 @@ in
       background_opacity = "0.6";
       cursor_shape = "block";
       cursor_trail = 1; # Built-in trail: draws ONLY while fading
+      default_pointer_shape = "arrow"; # Mouse: arrow, NOT text beam
       window_padding_width = 25;
       confirm_os_window_close = 0;
       tab_bar_style = "custom"; # tab_bar.py

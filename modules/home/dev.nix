@@ -49,6 +49,7 @@
     # IaC
     terraform
     tflint
+    terragrunt
     ansible
 
     # Security scanners

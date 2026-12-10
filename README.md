@@ -105,7 +105,7 @@ modules/home/           Home Manager: desktop, shell, apps
 pkgs/                   own packages: cursor, fonts
 home/config/            app configs (as in ~/.config)
 home/config/grafana/    System Monitor dashboards
-home/noctalia-plugins/  RSS feeds, slant bar block
+home/noctalia-plugins/  RSS feeds, slant bar block, live HUD panels
 home/stickers/          animated HUD panels
 home/wallpapers/        default wallpaper
 .githooks/              pre-commit checks
