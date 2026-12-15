@@ -14,14 +14,6 @@ let
     fi
   '';
   cfg = config.xdg.configHome;
-  data = config.xdg.dataHome;
-
-  # $HOME in repo file -> real home dir
-  lutrisSystem = pkgs.writeText "system.yml" (
-    builtins.replaceStrings [ "$HOME" ] [ config.home.homeDirectory ] (
-      builtins.readFile ../../home/config/lutris/system.yml
-    )
-  );
 in
 {
   home.activation.seedAppSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (
@@ -33,8 +25,6 @@ in
     + seed ../../home/config/qBittorrent/qBittorrent.conf "${cfg}/qBittorrent/qBittorrent.conf"
     + seed ../../home/config/Cryptomator/settings.json "${cfg}/Cryptomator/settings.json"
     + seed ../../home/config/onlyoffice/DesktopEditors.conf "${cfg}/onlyoffice/DesktopEditors.conf"
-    + seed ../../home/config/lutris/lutris.conf "${data}/lutris/lutris.conf"
-    + seed lutrisSystem "${data}/lutris/system.yml"
   );
 
   home.packages = with pkgs; [
@@ -53,10 +43,6 @@ in
     mediawriter
     onlyoffice-desktopeditors
     chromium # Opens local files: Zen is firejailed
-
-    # Gaming
-    lutris
-    protonup-qt
   ];
 
   xdg.userDirs = {

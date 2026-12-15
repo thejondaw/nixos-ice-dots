@@ -127,6 +127,7 @@ home/wallpapers/        default wallpaper
 | auditd | Root commands, modules, injection, persistence | `audit.nix` |
 | Grafana, Prometheus, Loki | On-demand System Monitor | `monitoring.nix`, `home/config/grafana/` |
 | Docker (rootless), libvirt | Containers, VMs | `modules/nixos/dev.nix` |
+| Steam + GE-Proton, Wine, Lutris | Games; GameMode, Gamescope, MangoHud | `modules/nixos/gaming.nix` |
 | ClamAV | Manual scans | `antivirus.nix` |
 | Plymouth | Boot splash, LUKS prompt | `boot.nix` |
 | GitHub Actions | Lint, secret scan, eval of EVERY host; weekly `flake.lock` PR | `.github/`, `checks` in `flake.nix` |

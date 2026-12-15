@@ -22,5 +22,6 @@
     ./audit.nix
     ./monitoring.nix
     ./dev.nix
+    ./gaming.nix
   ];
 }
